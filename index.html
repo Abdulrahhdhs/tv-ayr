@@ -149,8 +149,8 @@
 
             .channels-grid {
                 display: grid;
-                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-                gap: 14px;
+                grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+                gap: 12px;
             }
 
             /* Channel Card Styling - Smart TV Focused */
@@ -158,19 +158,21 @@
                 background: #18181d;
                 border: 2px solid #282830;
                 border-radius: 14px;
-                padding: 14px 10px;
+                padding: 12px 8px;
                 display: flex;
                 flex-direction: column;
                 align-items: center;
                 justify-content: center;
                 text-align: center;
                 cursor: pointer;
+                aspect-ratio: 1 / 1;
                 transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
                 position: relative;
                 overflow: hidden;
                 outline: none;
             }
 
+            /* Clear Hover & Focus state for Smart TV Remote Control Navigation */
             .channel-card:hover,
             .channel-card:focus,
             .channel-card:focus-visible {
@@ -181,30 +183,29 @@
                 z-index: 10;
             }
 
-            /* BIG & CLEAR LOGO DISPLAY */
             .channel-card .card-logo {
-                width: 90px;
-                height: 90px;
-                margin-bottom: 10px;
+                width: 54px;
+                height: 54px;
+                margin-bottom: 8px;
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                border-radius: 12px;
-                background: #0a0a0d;
-                padding: 8px;
-                box-shadow: inset 0 0 10px rgba(0,0,0,0.8), 0 2px 8px rgba(0,0,0,0.4);
-                border: 1px solid #32323e;
+                border-radius: 50%;
+                background: #0d0d10;
+                padding: 6px;
+                box-shadow: inset 0 0 8px rgba(0,0,0,0.8);
+                border: 1px solid #2d2d38;
             }
 
             .channel-card .card-logo img {
-                width: 100%;
-                height: 100%;
+                max-width: 100%;
+                max-height: 100%;
                 object-fit: contain;
-                filter: drop-shadow(0px 2px 5px rgba(0,0,0,0.7));
+                filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.6));
             }
 
             .channel-card .card-title {
-                font-size: 12px;
+                font-size: 11px;
                 font-weight: bold;
                 color: #ffffff;
                 line-height: 1.35;
@@ -228,20 +229,18 @@
 
             @media screen and (max-width: 600px) {
                 .channels-grid {
-                    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-                    gap: 10px;
+                    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+                    gap: 8px;
                 }
                 .channel-card {
-                    padding: 10px 6px;
+                    padding: 8px 4px;
                 }
                 .channel-card .card-logo {
-                    width: 70px;
-                    height: 70px;
-                    border-radius: 10px;
-                    padding: 6px;
+                    width: 44px;
+                    height: 44px;
                 }
                 .channel-card .card-title {
-                    font-size: 11px;
+                    font-size: 10px;
                 }
             }
         </style>
@@ -304,7 +303,7 @@
 
                                         <!-- Channels Grid -->
                                         <div class="channels-grid-container" style="padding: 10px 5px 20px;">
-                                            <div class="grid-header-title" id="gridTitleText">جميع القنوات (39 قناة) / هەموو کەناڵەکان (39 کەناڵ)</div>
+                                            <div class="grid-header-title" id="gridTitleText">جميع القنوات (48 قناة) / هەموو کەناڵەکان (48 کەناڵ)</div>
                                             <div class="channels-grid" id="channelsGrid">
     <div class="channel-card" tabindex="0" role="button" aria-label="قناة كرتون نتورك بالعربية" data-ar="قناة كرتون نتورك بالعربية" data-ku="کەناڵی کارتۆن نیتۆرک بە عەرەبی" onclick="switchChannel('قناة كرتون نتورك بالعربية | کەناڵی کارتۆن نیتۆرک بە عەرەبی', 'https://tv.qanwatlive.com/2025/03/blog-post.html')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة كرتون نتورك بالعربية | کەناڵی کارتۆن نیتۆرک بە عەرەبی', 'https://tv.qanwatlive.com/2025/03/blog-post.html')">
         <div class="card-logo">
@@ -313,6 +312,78 @@
         <div class="card-title text-ar">قناة كرتون نتورك بالعربية</div>
         <div class="card-title text-ku" style="display:none;">کەناڵی کارتۆن نیتۆرک بە عەرەبی</div>
         <div class="card-title text-both" style="display:none;">قناة كرتون نتورك بالعربية<br><span style="color:#e50914; font-size:10px;">کەناڵی کارتۆن نیتۆرک بە عەرەبی</span></div>
+    </div>
+    <div class="channel-card" tabindex="0" role="button" aria-label="قناة إم بي سي ماكس MBC Max" data-ar="قناة إم بي سي ماكس MBC Max" data-ku="کەناڵی ئێم بی سي ماکس" onclick="switchChannel('قناة إم بي سي ماكس MBC Max | کەناڵی ئێم بی سي ماکس', 'https://www.qanwatlive.com/2024/12/MBC-Max-Live.html')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة إم بي سي ماكس MBC Max | کەناڵی ئێم بی سي ماکس', 'https://www.qanwatlive.com/2024/12/MBC-Max-Live.html')">
+        <div class="card-logo">
+            <img alt="قناة إم بي سي ماكس MBC Max" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEibYka6X_mz8X8l6cGlfM6RXGDnig6WJww0_rgttisbiWPfL6H3QZ2Mn84DsAwL3OSvSfrWEc5F6C7s_6Vf5kdeG97mmQwlPEdgOxKZETDvOves7cdONmhBkXXNfnJpUAk9DHCKz8ZbCIFsdAhqnU2WVnJM62jvQhIASx9_c_OwgUR7wrezWUjiFLyO1C54/s320-rw/mbcmax.jpg" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
+        </div>
+        <div class="card-title text-ar">قناة إم بي سي ماكس MBC Max</div>
+        <div class="card-title text-ku" style="display:none;">کەناڵی ئێم بی سي ماکس</div>
+        <div class="card-title text-both" style="display:none;">قناة إم بي سي ماكس MBC Max<br><span style="color:#e50914; font-size:10px;">کەناڵی ئێم بی سي ماکس</span></div>
+    </div>
+    <div class="channel-card" tabindex="0" role="button" aria-label="قناة إم بي سي تو MBC 2" data-ar="قناة إم بي سي تو MBC 2" data-ku="کەناڵی ئێم بی سي دوو" onclick="switchChannel('قناة إم بي سي تو MBC 2 | کەناڵی ئێم بی سي دوو', 'https://www.qanwatlive.com/2024/12/MBC-2-Two-Live.html')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة إم بي سي تو MBC 2 | کەناڵی ئێم بی سي دوو', 'https://www.qanwatlive.com/2024/12/MBC-2-Two-Live.html')">
+        <div class="card-logo">
+            <img alt="قناة إم بي سي تو MBC 2" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhBJVX6ZhdYqL-srJHw6aIUzTd4G3b5Bah1QPbRmB3gLgbJoxFVnWH_NkMRnvl0ykmAODTC8v7pv5YCox6TAOMUEBzWF4ZOxQOd3nYg_2UDnjLwcTHdSfWY52ejR7WKAATkL1NT3Zss9_3a6XxmUaPzLksA50r3zIaADLo7S1ptiyTMff8hoYGRkZn_4wBW/s320-rw/mbc-2.jpg" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
+        </div>
+        <div class="card-title text-ar">قناة إم بي سي تو MBC 2</div>
+        <div class="card-title text-ku" style="display:none;">کەناڵی ئێم بی سي دوو</div>
+        <div class="card-title text-both" style="display:none;">قناة إم بي سي تو MBC 2<br><span style="color:#e50914; font-size:10px;">کەناڵی ئێم بی سي دوو</span></div>
+    </div>
+    <div class="channel-card" tabindex="0" role="button" aria-label="قناة ميكس هوليوود MIX Hollywood" data-ar="قناة ميكس هوليوود MIX Hollywood" data-ku="کەناڵی میکسی هۆڵیوود" onclick="switchChannel('قناة ميكس هوليوود MIX Hollywood | کەناڵی میکسی هۆڵیوود', 'https://www.qanwatlive.com/2024/12/MIX-Hollywood-Live.html')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة ميكس هوليوود MIX Hollywood | کەناڵی میکسی هۆڵیوود', 'https://www.qanwatlive.com/2024/12/MIX-Hollywood-Live.html')">
+        <div class="card-logo">
+            <img alt="قناة ميكس هوليوود MIX Hollywood" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEin8jy6LoPg_O-wadcObOrSVZDQc152lCjeOR0D4p3t-hbPNO7qBJFFm1ZISHOydOyQDRZwoqllug-7T-Q0TIyXRPKxcBSb57DIOdfW71Rd_6JtwLzdgJLRNL2z1D2yuAaPosgTxuPRoRzzuEnwzaDHcrZ01wWFoXmhXk0Xbtrd5RwCFpfO30mrEFM9xGYr/s320-rw/mixhollywood.jpg" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
+        </div>
+        <div class="card-title text-ar">قناة ميكس هوليوود MIX Hollywood</div>
+        <div class="card-title text-ku" style="display:none;">کەناڵی میکسی هۆڵیوود</div>
+        <div class="card-title text-both" style="display:none;">قناة ميكس هوليوود MIX Hollywood<br><span style="color:#e50914; font-size:10px;">کەناڵی میکسی هۆڵیوود</span></div>
+    </div>
+    <div class="channel-card" tabindex="0" role="button" aria-label="قناة سوريا الثانية Syria 2" data-ar="قناة سوريا الثانية Syria 2" data-ku="کەناڵی سوریا دووەم" onclick="switchChannel('قناة سوريا الثانية Syria 2 | کەناڵی سوریا دووەم', 'https://www.qanwatlive.com/2025/06/Syria-Two-Live.html')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة سوريا الثانية Syria 2 | کەناڵی سوریا دووەم', 'https://www.qanwatlive.com/2025/06/Syria-Two-Live.html')">
+        <div class="card-logo">
+            <img alt="قناة سوريا الثانية Syria 2" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEisERfG9I6dXvpFpRv5oVUivrS6oM_Kl3uSD_kknl9XWsMnCJ6rW00UzvGXP8fCGU91NW3M_wB5OQCuziADTL4B691IVmPjYyKn-pyBdmlF4-p-BHXptAUUaA406x9VQ-1r-WmFwfcvM2u-TgTfBbD4o_1jkshJGjlZdvS7y8fzsmpOT81hN5Kg0Ku74T9h/s320-rw/Syria2.jpg" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
+        </div>
+        <div class="card-title text-ar">قناة سوريا الثانية Syria 2</div>
+        <div class="card-title text-ku" style="display:none;">کەناڵی سوریا دووەم</div>
+        <div class="card-title text-both" style="display:none;">قناة سوريا الثانية Syria 2<br><span style="color:#e50914; font-size:10px;">کەناڵی سوریا دووەم</span></div>
+    </div>
+    <div class="channel-card" tabindex="0" role="button" aria-label="قناة سوريا الأولى Syria 1" data-ar="قناة سوريا الأولى Syria 1" data-ku="کەناڵی سوریا یەکەم" onclick="switchChannel('قناة سوريا الأولى Syria 1 | کەناڵی سوریا یەکەم', 'https://www.qanwatlive.com/2025/06/Syria-One-TV-Live.html')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة سوريا الأولى Syria 1 | کەناڵی سوریا یەکەم', 'https://www.qanwatlive.com/2025/06/Syria-One-TV-Live.html')">
+        <div class="card-logo">
+            <img alt="قناة سوريا الأولى Syria 1" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgdQKnI_n8EQs4JxsyjTYqHrJkvVx462YeQVMfi9tHYUcikjuSuaJLy8WLNiNao2H6h5VOGQfcGB39-iEPOgS-J5FoMqKU3U3TRH534-xUMASdsL4Q8bm3SeQaMIl0aG9GfILjuE-WNlpUssfb_m1wXNT0rJLN5Km1_j-7SqdpRcozdgGYbtgp4dbAwAjrV/s320-rw/Syria1.jpg" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
+        </div>
+        <div class="card-title text-ar">قناة سوريا الأولى Syria 1</div>
+        <div class="card-title text-ku" style="display:none;">کەناڵی سوریا یەکەم</div>
+        <div class="card-title text-both" style="display:none;">قناة سوريا الأولى Syria 1<br><span style="color:#e50914; font-size:10px;">کەناڵی سوریا یەکەم</span></div>
+    </div>
+    <div class="channel-card" tabindex="0" role="button" aria-label="قناة إم بي سی الأولى MBC 1" data-ar="قناة إم بي سی الأولى MBC 1" data-ku="کەناڵی ئێم بی سي یەک" onclick="switchChannel('قناة إم بي سی الأولى MBC 1 | کەناڵی ئێم بی سي یەک', 'https://www.qanwatlive.com/2024/12/MBC-1-Live.html')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة إم بي سی الأولى MBC 1 | کەناڵی ئێم بی سي یەک', 'https://www.qanwatlive.com/2024/12/MBC-1-Live.html')">
+        <div class="card-logo">
+            <img alt="قناة إم بي سی الأولى MBC 1" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgXqXbGozEXxNDlelzjuSkDdFC4o1-6Ooq10kZQRoOj2-h_IhdZ5wYDRCIZ0sPKZs242uVDH-JrcPRi519vnFKRB27OelCr72epTT6dN9_Ef5uSq2wOO604KdKXKNeYZcHniyLWQdXo1_VoWDUmFqq9ThOpwHAQkEiQacn7RMW8j6GTgNyntMxXTZMj8kF2/s320-rw/mbc-1.jpg" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
+        </div>
+        <div class="card-title text-ar">قناة إم بي سی الأولى MBC 1</div>
+        <div class="card-title text-ku" style="display:none;">کەناڵی ئێم بی سي یەک</div>
+        <div class="card-title text-both" style="display:none;">قناة إم بي سی الأولى MBC 1<br><span style="color:#e50914; font-size:10px;">کەناڵی ئێم بی سي یەک</span></div>
+    </div>
+    <div class="channel-card" tabindex="0" role="button" aria-label="قناة ام بي سي بوليوود MBC Bollywood" data-ar="قناة ام بي سي بوليوود MBC Bollywood" data-ku="کەناڵی ئێم بی سي بڵیوود" onclick="switchChannel('قناة ام بي سي بوليوود MBC Bollywood | کەناڵی ئێم بی سي بڵیوود', 'https://www.qanwatlive.com/2024/12/MBC-Bollywood-Live.html')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة ام بي سي بوليوود MBC Bollywood | کەناڵی ئێم بی سي بڵیوود', 'https://www.qanwatlive.com/2024/12/MBC-Bollywood-Live.html')">
+        <div class="card-logo">
+            <img alt="قناة ام بي سي بوليوود MBC Bollywood" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiCxlILC9xfS044eqlXFYlFMljkn0w6a8hRqDtcSXe_j5hhc1IgMBGZwTmW0v6tlAIP7_Y2iv6f7bRn6RXIG50VXsNUaqI87X0zXkxQ-nbO4AuQdlesXcxMgbPIXdMURePicpFRGrtQhEwsF4dI2nbcFd9ArS-KYlJHG2IBPcGkXblVu94fSUzxnsVNqWGX/s320/mbcbollywood.jpg" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
+        </div>
+        <div class="card-title text-ar">قناة ام بي سي بوليوود MBC Bollywood</div>
+        <div class="card-title text-ku" style="display:none;">کەناڵی ئێم بی سي بڵیوود</div>
+        <div class="card-title text-both" style="display:none;">قناة ام بي سي بوليوود MBC Bollywood<br><span style="color:#e50914; font-size:10px;">کەناڵی ئێم بی سي بڵیوود</span></div>
+    </div>
+    <div class="channel-card" tabindex="0" role="button" aria-label="قناة روتانا كلاسيك Rotana Classic" data-ar="قناة روتانا كلاسيك Rotana Classic" data-ku="کەناڵی ڕوتانا کلاسیك" onclick="switchChannel('قناة روتانا كلاسيك Rotana Classic | کەناڵی ڕوتانا کلاسیك', 'https://www.qanwatlive.com/2024/12/Rotana-Classic-Live.html')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة روتانا كلاسيك Rotana Classic | کەناڵی ڕوتانا کلاسیك', 'https://www.qanwatlive.com/2024/12/Rotana-Classic-Live.html')">
+        <div class="card-logo">
+            <img alt="قناة روتانا كلاسيك Rotana Classic" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgDUV_d4oDKPde7qqyb9PqeO2_sfoyQrRCbgRqpUjjeytzxq5L33fOOMkHxOjk9fcCnDqRnSZqAyfF_ZA7vKMJjTXcJQjJxb-l5m33D8WMW2OynPaec1TtfwuZmjKyUAk4Xbl4rqMf76Z970UMVMapTMFAv15triA_HkwrLhjzBUZVE5QfETHZcOvEuI5V3/s320-rw/rotanaclassic.jpg" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
+        </div>
+        <div class="card-title text-ar">قناة روتانا كلاسيك Rotana Classic</div>
+        <div class="card-title text-ku" style="display:none;">کەناڵی ڕوتانا کلاسیك</div>
+        <div class="card-title text-both" style="display:none;">قناة روتانا كلاسيك Rotana Classic<br><span style="color:#e50914; font-size:10px;">کەناڵی ڕوتانا کلاسیك</span></div>
+    </div>
+    <div class="channel-card" tabindex="0" role="button" aria-label="قناة ام بي سي فور MBC 4" data-ar="قناة ام بي سي فور MBC 4" data-ku="کەناڵی ئێم بی سي چوار" onclick="switchChannel('قناة ام بي سي فور MBC 4 | کەناڵی ئێم بی سي چوار', 'https://www.qanwatlive.com/2024/12/MBC-4-Live.html')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة ام بي سي فور MBC 4 | کەناڵی ئێم بی سي چوار', 'https://www.qanwatlive.com/2024/12/MBC-4-Live.html')">
+        <div class="card-logo">
+            <img alt="قناة ام بي سي فور MBC 4" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEig5in9dw2u28W8lTQlkBqR-ZL4Nn9ThR7MCrQxo2RKHDJRl5bdAAd3jViK0oGg4vDeHOT7TrMOZ28_7yYBBzmqzlfsQ0zRX8OWVKeEILAFc_EiHisDAEpOSMmnhvWgCxg5wCmg_75x6WM8zP-3_gfXKDS337C2VUBBhnWJUOIv6eAFVhFsuzqRl0l4kT95/s320-rw/mbc4.jpg" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
+        </div>
+        <div class="card-title text-ar">قناة ام بي سي فور MBC 4</div>
+        <div class="card-title text-ku" style="display:none;">کەناڵی ئێم بی سي چوار</div>
+        <div class="card-title text-both" style="display:none;">قناة ام بي سي فور MBC 4<br><span style="color:#e50914; font-size:10px;">کەناڵی ئێم بی سي چوار</span></div>
     </div>
     <div class="channel-card" tabindex="0" role="button" aria-label="قناة الموصلية Al Mowselya" data-ar="قناة الموصلية Al Mowselya" data-ku="کەناڵی مەوسڵییە" onclick="switchChannel('قناة الموصلية Al Mowselya | کەناڵی مەوسڵییە', 'https://live.kwikmotion.com/alaraby1live/alaraby_abr/alaraby1publish/alaraby1_360p/chunks.m3u8')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة الموصلية Al Mowselya | کەناڵی مەوسڵییە', 'https://live.kwikmotion.com/alaraby1live/alaraby_abr/alaraby1publish/alaraby1_360p/chunks.m3u8')">
         <div class="card-logo">
@@ -618,79 +689,6 @@
         <div class="card-title text-ku" style="display:none;">ئێن ئاڕ تی وەرزشی</div>
         <div class="card-title text-both" style="display:none;">قناة إن آر تي الرياضية NRT Sport<br><span style="color:#e50914; font-size:10px;">قناة إن آر تي الرياضية NRT Sport</span></div>
     </div>
-
-<!--     <div class="channel-card" tabindex="0" role="button" aria-label="قناة إم بي سي ماكس MBC Max" data-ar="قناة إم بي سي ماكس MBC Max" data-ku="کەناڵی ئێم بی سي ماکس" onclick="switchChannel('قناة إم بي سي ماكس MBC Max | کەناڵی ئێم بی سي ماکس', 'https://www.qanwatlive.com/2024/12/MBC-Max-Live.html')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة إم بي سي ماكس MBC Max | کەناڵی ئێم بی سي ماکس', 'https://www.qanwatlive.com/2024/12/MBC-Max-Live.html')">
-        <div class="card-logo">
-            <img alt="قناة إم بي سي ماكس MBC Max" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEibYka6X_mz8X8l6cGlfM6RXGDnig6WJww0_rgttisbiWPfL6H3QZ2Mn84DsAwL3OSvSfrWEc5F6C7s_6Vf5kdeG97mmQwlPEdgOxKZETDvOves7cdONmhBkXXNfnJpUAk9DHCKz8ZbCIFsdAhqnU2WVnJM62jvQhIASx9_c_OwgUR7wrezWUjiFLyO1C54/s320-rw/mbcmax.jpg" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">قناة إم بي سي ماكس MBC Max</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی ئێم بی سي ماکس</div>
-        <div class="card-title text-both" style="display:none;">قناة إم بي سي ماكس MBC Max<br><span style="color:#e50914; font-size:10px;">کەناڵی ئێم بی سي ماکس</span></div>
-    </div> -->
-<!--     <div class="channel-card" tabindex="0" role="button" aria-label="قناة إم بي سي تو MBC 2" data-ar="قناة إم بي سي تو MBC 2" data-ku="کەناڵی ئێم بی سي دوو" onclick="switchChannel('قناة إم بي سي تو MBC 2 | کەناڵی ئێم بی سي دوو', 'https://www.qanwatlive.com/2024/12/MBC-2-Two-Live.html')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة إم بي سي تو MBC 2 | کەناڵی ئێم بی سي دوو', 'https://www.qanwatlive.com/2024/12/MBC-2-Two-Live.html')">
-        <div class="card-logo">
-            <img alt="قناة إم بي سي تو MBC 2" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhBJVX6ZhdYqL-srJHw6aIUzTd4G3b5Bah1QPbRmB3gLgbJoxFVnWH_NkMRnvl0ykmAODTC8v7pv5YCox6TAOMUEBzWF4ZOxQOd3nYg_2UDnjLwcTHdSfWY52ejR7WKAATkL1NT3Zss9_3a6XxmUaPzLksA50r3zIaADLo7S1ptiyTMff8hoYGRkZn_4wBW/s320-rw/mbc-2.jpg" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">قناة إم بي سي تو MBC 2</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی ئێم بی سي دوو</div>
-        <div class="card-title text-both" style="display:none;">قناة إم بي سي تو MBC 2<br><span style="color:#e50914; font-size:10px;">کەناڵی ئێم بی سي دوو</span></div>
-    </div> -->
-<!--     <div class="channel-card" tabindex="0" role="button" aria-label="قناة ميكس هوليوود MIX Hollywood" data-ar="قناة ميكس هوليوود MIX Hollywood" data-ku="کەناڵی میکسی هۆڵیوود" onclick="switchChannel('قناة ميكس هوليوود MIX Hollywood | کەناڵی میکسی هۆڵیوود', 'https://www.qanwatlive.com/2024/12/MIX-Hollywood-Live.html')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة ميكس هوليوود MIX Hollywood | کەناڵی میکسی هۆڵیوود', 'https://www.qanwatlive.com/2024/12/MIX-Hollywood-Live.html')">
-        <div class="card-logo">
-            <img alt="قناة ميكس هوليوود MIX Hollywood" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEin8jy6LoPg_O-wadcObOrSVZDQc152lCjeOR0D4p3t-hbPNO7qBJFFm1ZISHOydOyQDRZwoqllug-7T-Q0TIyXRPKxcBSb57DIOdfW71Rd_6JtwLzdgJLRNL2z1D2yuAaPosgTxuPRoRzzuEnwzaDHcrZ01wWFoXmhXk0Xbtrd5RwCFpfO30mrEFM9xGYr/s320-rw/mixhollywood.jpg" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">قناة ميكس هوليوود MIX Hollywood</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی میکسی هۆڵیوود</div>
-        <div class="card-title text-both" style="display:none;">قناة ميكس هوليوود MIX Hollywood<br><span style="color:#e50914; font-size:10px;">کەناڵی میکسی هۆڵیوود</span></div>
-    </div> -->
-<!--     <div class="channel-card" tabindex="0" role="button" aria-label="قناة سوريا الثانية Syria 2" data-ar="قناة سوريا الثانية Syria 2" data-ku="کەناڵی سوریا دووەم" onclick="switchChannel('قناة سوريا الثانية Syria 2 | کەناڵی سوریا دووەم', 'https://www.qanwatlive.com/2025/06/Syria-Two-Live.html')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة سوريا الثانية Syria 2 | کەناڵی سوریا دووەم', 'https://www.qanwatlive.com/2025/06/Syria-Two-Live.html')">
-        <div class="card-logo">
-            <img alt="قناة سوريا الثانية Syria 2" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEisERfG9I6dXvpFpRv5oVUivrS6oM_Kl3uSD_kknl9XWsMnCJ6rW00UzvGXP8fCGU91NW3M_wB5OQCuziADTL4B691IVmPjYyKn-pyBdmlF4-p-BHXptAUUaA406x9VQ-1r-WmFwfcvM2u-TgTfBbD4o_1jkshJGjlZdvS7y8fzsmpOT81hN5Kg0Ku74T9h/s320-rw/Syria2.jpg" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">قناة سوريا الثانية Syria 2</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی سوریا دووەم</div>
-        <div class="card-title text-both" style="display:none;">قناة سوريا الثانية Syria 2<br><span style="color:#e50914; font-size:10px;">کەناڵی سوریا دووەم</span></div>
-    </div> -->
-<!--     <div class="channel-card" tabindex="0" role="button" aria-label="قناة سوريا الأولى Syria 1" data-ar="قناة سوريا الأولى Syria 1" data-ku="کەناڵی سوریا یەکەم" onclick="switchChannel('قناة سوريا الأولى Syria 1 | کەناڵی سوریا یەکەم', 'https://www.qanwatlive.com/2025/06/Syria-One-TV-Live.html')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة سوريا الأولى Syria 1 | کەناڵی سوریا یەکەم', 'https://www.qanwatlive.com/2025/06/Syria-One-TV-Live.html')">
-        <div class="card-logo">
-            <img alt="قناة سوريا الأولى Syria 1" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgdQKnI_n8EQs4JxsyjTYqHrJkvVx462YeQVMfi9tHYUcikjuSuaJLy8WLNiNao2H6h5VOGQfcGB39-iEPOgS-J5FoMqKU3U3TRH534-xUMASdsL4Q8bm3SeQaMIl0aG9GfILjuE-WNlpUssfb_m1wXNT0rJLN5Km1_j-7SqdpRcozdgGYbtgp4dbAwAjrV/s320-rw/Syria1.jpg" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">قناة سوريا الأولى Syria 1</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی سوریا یەکەم</div>
-        <div class="card-title text-both" style="display:none;">قناة سوريا الأولى Syria 1<br><span style="color:#e50914; font-size:10px;">کەناڵی سوریا یەکەم</span></div>
-    </div> -->
-<!--     <div class="channel-card" tabindex="0" role="button" aria-label="قناة إم بي سی الأولى MBC 1" data-ar="قناة إم بي سی الأولى MBC 1" data-ku="کەناڵی ئێم بی سي یەک" onclick="switchChannel('قناة إم بي سی الأولى MBC 1 | کەناڵی ئێم بی سي یەک', 'https://www.qanwatlive.com/2024/12/MBC-1-Live.html')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة إم بي سی الأولى MBC 1 | کەناڵی ئێم بی سي یەک', 'https://www.qanwatlive.com/2024/12/MBC-1-Live.html')">
-        <div class="card-logo">
-            <img alt="قناة إم بي سی الأولى MBC 1" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgXqXbGozEXxNDlelzjuSkDdFC4o1-6Ooq10kZQRoOj2-h_IhdZ5wYDRCIZ0sPKZs242uVDH-JrcPRi519vnFKRB27OelCr72epTT6dN9_Ef5uSq2wOO604KdKXKNeYZcHniyLWQdXo1_VoWDUmFqq9ThOpwHAQkEiQacn7RMW8j6GTgNyntMxXTZMj8kF2/s320-rw/mbc-1.jpg" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">قناة إم بي سی الأولى MBC 1</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی ئێم بی سي یەک</div>
-        <div class="card-title text-both" style="display:none;">قناة إم بي سی الأولى MBC 1<br><span style="color:#e50914; font-size:10px;">کەناڵی ئێم بی سي یەک</span></div>
-    </div> -->
-<!--     <div class="channel-card" tabindex="0" role="button" aria-label="قناة ام بي سي بوليوود MBC Bollywood" data-ar="قناة ام بي سي بوليوود MBC Bollywood" data-ku="کەناڵی ئێم بی سي بڵیوود" onclick="switchChannel('قناة ام بي سي بوليوود MBC Bollywood | کەناڵی ئێم بی سي بڵیوود', 'https://www.qanwatlive.com/2024/12/MBC-Bollywood-Live.html')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة ام بي سي بوليوود MBC Bollywood | کەناڵی ئێم بی سي بڵیوود', 'https://www.qanwatlive.com/2024/12/MBC-Bollywood-Live.html')">
-        <div class="card-logo">
-            <img alt="قناة ام بي سي بوليوود MBC Bollywood" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiCxlILC9xfS044eqlXFYlFMljkn0w6a8hRqDtcSXe_j5hhc1IgMBGZwTmW0v6tlAIP7_Y2iv6f7bRn6RXIG50VXsNUaqI87X0zXkxQ-nbO4AuQdlesXcxMgbPIXdMURePicpFRGrtQhEwsF4dI2nbcFd9ArS-KYlJHG2IBPcGkXblVu94fSUzxnsVNqWGX/s320/mbcbollywood.jpg" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">قناة ام بي سي بوليوود MBC Bollywood</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی ئێم بی سي بڵیوود</div>
-        <div class="card-title text-both" style="display:none;">قناة ام بي سي بوليوود MBC Bollywood<br><span style="color:#e50914; font-size:10px;">کەناڵی ئێم بی سي بڵیوود</span></div>
-    </div> -->
-<!--     <div class="channel-card" tabindex="0" role="button" aria-label="قناة روتانا كلاسيك Rotana Classic" data-ar="قناة روتانا كلاسيك Rotana Classic" data-ku="کەناڵی ڕوتانا کلاسیك" onclick="switchChannel('قناة روتانا كلاسيك Rotana Classic | کەناڵی ڕوتانا کلاسیك', 'https://www.qanwatlive.com/2024/12/Rotana-Classic-Live.html')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة روتانا كلاسيك Rotana Classic | کەناڵی ڕوتانا کلاسیك', 'https://www.qanwatlive.com/2024/12/Rotana-Classic-Live.html')">
-        <div class="card-logo">
-            <img alt="قناة روتانا كلاسيك Rotana Classic" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgDUV_d4oDKPde7qqyb9PqeO2_sfoyQrRCbgRqpUjjeytzxq5L33fOOMkHxOjk9fcCnDqRnSZqAyfF_ZA7vKMJjTXcJQjJxb-l5m33D8WMW2OynPaec1TtfwuZmjKyUAk4Xbl4rqMf76Z970UMVMapTMFAv15triA_HkwrLhjzBUZVE5QfETHZcOvEuI5V3/s320-rw/rotanaclassic.jpg" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">قناة روتانا كلاسيك Rotana Classic</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی ڕوتانا کلاسیك</div>
-        <div class="card-title text-both" style="display:none;">قناة روتانا كلاسيك Rotana Classic<br><span style="color:#e50914; font-size:10px;">کەناڵی ڕوتانا کلاسیك</span></div>
-    </div> -->
-<!--     <div class="channel-card" tabindex="0" role="button" aria-label="قناة ام بي سي فور MBC 4" data-ar="قناة ام بي سي فور MBC 4" data-ku="کەناڵی ئێم بی سي چوار" onclick="switchChannel('قناة ام بي سي فور MBC 4 | کەناڵی ئێم بی سي چوار', 'https://www.qanwatlive.com/2024/12/MBC-4-Live.html')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة ام بي سي فور MBC 4 | کەناڵی ئێم بی سي چوار', 'https://www.qanwatlive.com/2024/12/MBC-4-Live.html')">
-        <div class="card-logo">
-            <img alt="قناة ام بي سي فور MBC 4" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEig5in9dw2u28W8lTQlkBqR-ZL4Nn9ThR7MCrQxo2RKHDJRl5bdAAd3jViK0oGg4vDeHOT7TrMOZ28_7yYBBzmqzlfsQ0zRX8OWVKeEILAFc_EiHisDAEpOSMmnhvWgCxg5wCmg_75x6WM8zP-3_gfXKDS337C2VUBBhnWJUOIv6eAFVhFsuzqRl0l4kT95/s320-rw/mbc4.jpg" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">قناة ام بي سي فور MBC 4</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی ئێم بی سي چوار</div>
-        <div class="card-title text-both" style="display:none;">قناة ام بي سي فور MBC 4<br><span style="color:#e50914; font-size:10px;">کەناڵی ئێم بی سي چوار</span></div>
-    </div> -->
                                             </div>
                                         </div>
 
@@ -802,21 +800,21 @@
                     arTitles.forEach(function(el) { el.style.display = 'block'; });
                     kuTitles.forEach(function(el) { el.style.display = 'none'; });
                     bothTitles.forEach(function(el) { el.style.display = 'none'; });
-                    document.getElementById('gridTitleText').innerText = 'جميع القنوات (39 قناة)';
+                    document.getElementById('gridTitleText').innerText = 'جميع القنوات (48 قناة)';
                     document.getElementById('aboutTitleText').innerText = 'نبذة عن القناة';
                 } else if (lang === 'ku') {
                     buttons[2].classList.add('active');
                     arTitles.forEach(function(el) { el.style.display = 'none'; });
                     kuTitles.forEach(function(el) { el.style.display = 'block'; });
                     bothTitles.forEach(function(el) { el.style.display = 'none'; });
-                    document.getElementById('gridTitleText').innerText = 'هەموو کەناڵەکان (39 کەناڵ)';
+                    document.getElementById('gridTitleText').innerText = 'هەموو کەناڵەکان (48 کەناڵ)';
                     document.getElementById('aboutTitleText').innerText = 'دەربارەی کەناڵەکە';
                 } else {
                     buttons[0].classList.add('active');
                     arTitles.forEach(function(el) { el.style.display = 'none'; });
                     kuTitles.forEach(function(el) { el.style.display = 'none'; });
                     bothTitles.forEach(function(el) { el.style.display = 'block'; });
-                    document.getElementById('gridTitleText').innerText = 'جميع القنوات (39 قناة) / هەموو کەناڵەکان (39 کەناڵ)';
+                    document.getElementById('gridTitleText').innerText = 'جميع القنوات (48 قناة) / هەموو کەناڵەکان (48 کەناڵ)';
                     document.getElementById('aboutTitleText').innerText = 'نبذة عن القناة / دەربارەی کەناڵەکە';
                 }
             }
