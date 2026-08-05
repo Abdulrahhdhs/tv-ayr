@@ -1,829 +1,1253 @@
-<!DOCTYPE html>
-<html dir='rtl' lang='ar' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
-    <head>
-        <link href='https://www.qanwatlive.com/2024/12/Cartoon-Network-Arabic-Live.html' rel='canonical'/>
-        <link href='https://www.qanwatlive.com/favicon.ico' rel='icon' type='image/x-icon'/>
-        <meta content='text/html; charset=UTF-8' http-equiv='Content-Type'/>
-        <meta content='width=device-width,minimum-scale=1,initial-scale=1' name='viewport'/>
-        <title>AYR TV - بث مباشر للقنوات الفضائية - پەخشی ڕاستەوخۆ</title>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="color-scheme" content="dark light">
+  <title>AYR TV | بث مباشر</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
+  <script defer src="https://cdn.jsdelivr.net/npm/hls.js@1.6.10/dist/hls.min.js"></script>
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg-soft: #0c1b2e;
+      --surface: rgba(13, 31, 52, .78);
+      --surface-strong: #102640;
+      --surface-muted: rgba(255,255,255,.055);
+      --text: #f4f8ff;
+      --text-muted: #9eb0c7;
+      --line: rgba(157, 187, 221, .16);
+      --primary: #32d7c5;
+      --primary-2: #5787ff;
+      --accent: #b58cff;
+      --live: #ff5576;
+      --shadow: 0 18px 50px rgba(0, 0, 0, .28);
+      --radius: 22px;
+    }
 
-        <!-- HLS.js Library for playing .m3u8 live streams on Smart TVs and Browsers -->
-        <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    [data-theme="light"] {
+      --bg: #eff6ff;
+      --bg-soft: #dbeafe;
+      --surface: rgba(255,255,255,.8);
+      --surface-strong: #ffffff;
+      --surface-muted: rgba(15, 54, 91, .06);
+      --text: #10233a;
+      --text-muted: #5c7088;
+      --line: rgba(33, 76, 116, .16);
+      --primary: #008f85;
+      --primary-2: #3465e8;
+      --accent: #7844d5;
+      --shadow: 0 18px 50px rgba(41, 80, 124, .13);
+    }
 
-        <style>
-            * {
-                font-family: 'Noto Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
-                text-decoration: none;
-                margin: 0;
-                padding: 0;
-                outline: 0;
-                -webkit-box-sizing: border-box;
-                -moz-box-sizing: border-box;
-                box-sizing: border-box;
+    * { box-sizing: border-box; }
+    html { scroll-behavior: auto; }
+    body {
+      min-width: 320px;
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% -10%, rgba(50, 215, 197, .18), transparent 30rem),
+        radial-gradient(circle at 95% 2%, rgba(94, 126, 255, .20), transparent 28rem),
+        var(--bg);
+      font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+      transition: background .25s ease, color .25s ease;
+    }
+
+    button, input { font: inherit; touch-action: manipulation; }
+    button { color: inherit; }
+    button:focus-visible, input:focus-visible, .channel-card:focus-visible {
+      outline: 3px solid rgba(50, 215, 197, .72);
+      outline-offset: 3px;
+    }
+    .shell { width: min(1440px, calc(100% - 28px)); margin: auto; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: color-mix(in srgb, var(--bg) 80%, transparent);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--text); min-width: max-content; }
+    .brand-mark {
+      position: relative; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 13px;
+      color: #061721; font-size: 15px; font-weight: 900; letter-spacing: -1px;
+      background: linear-gradient(140deg, #6dffea, #42b3ff 60%, #9a75ff); box-shadow: 0 7px 20px rgba(50, 215, 197, .32);
+    }
+    .brand-mark::after { content: ""; position: absolute; inset: 4px; border: 1px solid rgba(255,255,255,.5); border-radius: 10px; }
+    .brand-name { line-height: 1; font-weight: 900; letter-spacing: .2px; font-size: 19px; }
+    .brand-sub { color: var(--text-muted); font-size: 11px; margin-top: 4px; }
+    .top-actions { display: flex; align-items: center; gap: 9px; }
+    .icon-button, .soft-button {
+      min-height: 40px; border: 1px solid var(--line); cursor: pointer; border-radius: 13px;
+      background: var(--surface-muted); transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+    .icon-button { width: 40px; display: grid; place-items: center; font-size: 18px; }
+    .soft-button { padding: 0 14px; font-weight: 700; font-size: 13px; }
+    .icon-button:hover, .soft-button:hover { transform: translateY(-1px); background: color-mix(in srgb, var(--primary) 13%, var(--surface-muted)); border-color: rgba(50, 215, 197, .42); }
+
+    main { padding: 26px 0 42px; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, .55fr); gap: 20px; align-items: stretch; }
+    .player-card, .summary-card, .catalog { background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: var(--radius); }
+    .player-card { overflow: hidden; }
+    .player-stage {
+      position: relative; isolation: isolate; aspect-ratio: 16 / 9; overflow: hidden; background:
+        radial-gradient(circle at 72% 18%, rgba(74, 134, 255, .35), transparent 32%),
+        radial-gradient(circle at 22% 90%, rgba(50, 215, 197, .26), transparent 32%),
+        #020911;
+    }
+    .player-stage::before { content: ""; position: absolute; inset: 0; opacity: .25; pointer-events: none; z-index: 2; background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 28px 28px; }
+    .player-stage video, .player-stage iframe { display: block; width: 100%; height: 100%; border: 0; background: #000; object-fit: contain; position: relative; z-index: 1; }
+    .player-stage [hidden] { display: none !important; }
+    .empty-player { position: absolute; z-index: 3; inset: 0; display: grid; place-content: center; text-align: center; padding: 24px; }
+    .empty-icon { width: 76px; height: 76px; border-radius: 26px; display: grid; place-items: center; margin: 0 auto 17px; color: #fff; font-size: 31px; padding-right: 3px; background: linear-gradient(135deg, var(--primary-2), var(--accent)); box-shadow: 0 14px 42px rgba(87,135,255,.4); }
+    .empty-player h1 { font-size: clamp(18px, 2.5vw, 26px); margin: 0 0 9px; }
+    .empty-player p { color: #b9c7dd; margin: 0; font-size: 14px; }
+    .live-indicator { position: absolute; z-index: 4; top: 15px; right: 15px; display: flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid rgba(255,255,255,.16); background: rgba(3, 13, 25, .62); border-radius: 999px; color: #fff; font-size: 12px; font-weight: 800; backdrop-filter: blur(7px); }
+    .pulse { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 0 rgba(255,85,118,.7); animation: pulse 1.8s infinite; }
+    @keyframes pulse { 70% { box-shadow: 0 0 0 7px rgba(255,85,118,0); } 100% { box-shadow: 0 0 0 0 rgba(255,85,118,0); } }
+    .player-info { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 15px 17px 17px; }
+    .eyebrow { color: var(--primary); font-size: 11px; font-weight: 800; letter-spacing: .7px; text-transform: uppercase; }
+    .now-title { margin: 4px 0 0; min-height: 25px; font-size: clamp(16px, 2vw, 21px); line-height: 1.35; }
+    .status-line { margin-top: 5px; display: flex; align-items: center; gap: 7px; color: var(--text-muted); font-size: 12px; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-muted); }
+    .status-dot.ready { background: var(--primary); box-shadow: 0 0 0 4px rgba(50,215,197,.12); }
+    .status-dot.warn { background: #ffbf4b; }
+    .status-dot.error { background: var(--live); }
+    .player-actions { display: flex; gap: 8px; flex: 0 0 auto; }
+    .player-actions .icon-button[disabled] { cursor: not-allowed; opacity: .4; transform: none; }
+
+    .summary-card { padding: 24px; display: flex; flex-direction: column; justify-content: space-between; min-height: 100%; overflow: hidden; position: relative; }
+    .summary-card::after { content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%; left: -95px; bottom: -120px; background: rgba(181,140,255,.14); filter: blur(4px); }
+    .summary-card > * { position: relative; z-index: 1; }
+    .summary-card h2 { font-size: 24px; margin: 6px 0 9px; }
+    .summary-card p { margin: 0; color: var(--text-muted); font-size: 13px; line-height: 1.8; }
+    .metrics { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; margin-top: 24px; }
+    .metric { padding: 13px; background: var(--surface-muted); border: 1px solid var(--line); border-radius: 16px; }
+    .metric b { display: block; font-size: 21px; color: var(--primary); margin-bottom: 3px; }
+    .metric span { font-size: 11px; color: var(--text-muted); }
+    .summary-note { border-top: 1px solid var(--line); padding-top: 15px; margin-top: 22px; color: var(--text-muted); font-size: 12px; line-height: 1.7; }
+
+    .catalog { margin-top: 20px; padding: 18px; }
+    .catalog-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .catalog-head h2 { margin: 0; font-size: 19px; }
+    .catalog-count { color: var(--text-muted); font-size: 12px; white-space: nowrap; }
+    .search-wrap { position: relative; margin: 16px 0 14px; }
+    .search-wrap span { position: absolute; inset-inline-start: 14px; top: 50%; translate: 0 -50%; color: var(--text-muted); font-size: 16px; pointer-events: none; }
+    .search-input { width: 100%; min-height: 48px; color: var(--text); background: var(--surface-muted); border: 1px solid var(--line); border-radius: 15px; padding: 0 43px 0 14px; transition: border-color .18s, box-shadow .18s, background .18s; }
+    .search-input::placeholder { color: var(--text-muted); }
+    .search-input:focus { border-color: rgba(50,215,197,.6); box-shadow: 0 0 0 4px rgba(50,215,197,.1); background: color-mix(in srgb, var(--surface-muted) 80%, var(--primary) 8%); }
+    .filter-row { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 7px; scrollbar-width: thin; }
+    .filter-chip { flex: 0 0 auto; min-height: 34px; padding: 0 13px; cursor: pointer; color: var(--text-muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; font-weight: 700; transition: .18s ease; }
+    .filter-chip:hover { color: var(--text); background: var(--surface-muted); }
+    .filter-chip.active { color: #041922; border-color: transparent; background: linear-gradient(115deg, var(--primary), #8cf3e7); box-shadow: 0 5px 15px rgba(50,215,197,.2); }
+    .channels-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 11px; margin-top: 12px; }
+    .channel-card { position: relative; min-height: 180px; display: flex; flex-direction: column; align-items: stretch; text-align: right; overflow: hidden; cursor: pointer; color: var(--text); background: color-mix(in srgb, var(--surface-strong) 77%, transparent); border: 1px solid var(--line); border-radius: 18px; padding: 10px; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease; }
+    .channel-card:hover { transform: translateY(-3px); border-color: rgba(50,215,197,.48); box-shadow: 0 12px 25px rgba(0,0,0,.17); background: color-mix(in srgb, var(--surface-strong) 90%, var(--primary) 5%); }
+    .channel-card.is-active { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(50,215,197,.15), 0 13px 26px rgba(0,0,0,.17); }
+    .card-media { position: relative; height: 104px; display: grid; place-items: center; overflow: hidden; border-radius: 12px; background: linear-gradient(135deg, rgba(87,135,255,.17), rgba(50,215,197,.1)); }
+    .card-media img { width: 100%; height: 100%; object-fit: contain; padding: 8px; transition: transform .2s; }
+    .channel-card:hover .card-media img { transform: scale(1.035); }
+    .channel-monogram { display: none; width: 55px; height: 55px; border-radius: 18px; place-items: center; color: #fff; background: linear-gradient(135deg, var(--primary-2), var(--accent)); font-weight: 900; font-size: 17px; }
+    .channel-monogram.show { display: grid; }
+    .card-badge { position: absolute; top: 7px; right: 7px; z-index: 1; padding: 4px 7px; color: #e3f6ff; background: rgba(3, 11, 22, .68); border: 1px solid rgba(255,255,255,.13); border-radius: 7px; font-size: 9px; font-weight: 800; backdrop-filter: blur(5px); }
+    .card-badge.new { right: auto; left: 7px; color: #fff7d6; background: rgba(168,104,12,.72); }
+    .favorite-button { position: absolute; left: 8px; bottom: 47px; z-index: 2; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; cursor: pointer; color: #fff; background: rgba(3, 13, 25, .58); border: 1px solid rgba(255,255,255,.14); border-radius: 9px; backdrop-filter: blur(5px); transition: .18s; }
+    .favorite-button:hover, .favorite-button.active { color: #ffce62; background: rgba(119, 82, 14, .43); }
+    .card-name { margin: 10px 2px 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.48; font-weight: 800; font-size: 13px; }
+    .card-subtitle { margin: 3px 2px 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--text-muted); font-size: 10px; }
+    .empty-results { grid-column: 1 / -1; padding: 46px 18px; text-align: center; color: var(--text-muted); border: 1px dashed var(--line); border-radius: 18px; }
+    .empty-results b { display: block; color: var(--text); margin-bottom: 7px; }
+    footer { color: var(--text-muted); padding: 0 0 26px; text-align: center; font-size: 11px; line-height: 1.8; }
+    footer b { color: var(--text); }
+
+    @media (max-width: 880px) { .hero { grid-template-columns: 1fr; } .summary-card { min-height: auto; } }
+    @media (max-width: 600px) { .shell { width: min(100% - 18px, 1440px); } .topbar-inner { min-height: 64px; } .brand-sub { display: none; } .soft-button { padding: 0 10px; font-size: 12px; } main { padding-top: 16px; } .catalog { padding: 12px; } .player-info { padding: 13px; align-items: flex-start; } .channels-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; } .channel-card { min-height: 166px; border-radius: 15px; padding: 8px; } .card-media { height: 91px; } .favorite-button { bottom: 42px; } .summary-card { padding: 18px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .001ms !important; transition-duration: .001ms !important; } }
+  </style>
+  <style>
+    /* Smart-TV catalog shell: deliberately uses conservative CSS for TV WebViews. */
+    :root { --tv-bg:#252b3a; --tv-card:#1b2130; --tv-card-active:#303749; --tv-stroke:#bfc5d1; --tv-text:#f5f6fa; --tv-muted:#a4aaba; --tv-accent:#ed5576; --tv-panel:#202635; }
+    html, body { min-height:100%; background:var(--tv-bg); }
+    body { background:var(--tv-bg); color:var(--tv-text); padding-bottom:0; overscroll-behavior:none; -webkit-tap-highlight-color:transparent; }
+    .shell { width:100%; max-width:none; margin:0; padding-right:clamp(12px,4vw,72px); padding-left:clamp(12px,4vw,72px); }
+    .topbar { position:sticky; top:0; z-index:40; height:58px; background:#202635; border:0; box-shadow:0 1px 0 rgba(255,255,255,.06); backdrop-filter:none; }
+    .topbar-inner { min-height:58px; display:grid; grid-template-columns:1fr auto 1fr; direction:ltr; position:relative; }
+    .brand { grid-column:2; justify-self:center; gap:4px; direction:ltr; }
+    .brand-mark { width:auto; height:auto; display:inline; padding:0; border:0; border-radius:0; color:#fff; background:none; box-shadow:none; font-size:0; }
+    .brand-mark::before { content:'AYR'; font-size:18px; font-weight:900; letter-spacing:-1px; color:#e84f75; }
+    .brand-mark::after { content:'TV+'; position:static; display:inline; margin-left:1px; border:0; font-size:18px; font-weight:800; color:#f3f4f8; }
+    .brand > span:last-child { display:none; }
+    .top-actions { grid-column:1; justify-self:start; direction:rtl; gap:0; }
+    .soft-button, .icon-button { min-height:34px; border:0; border-radius:4px; color:var(--tv-text); background:transparent; box-shadow:none; }
+    .soft-button { padding:0; font-size:11px; font-weight:700; }
+    .soft-button:hover, .icon-button:hover { transform:none; border-color:transparent; background:transparent; }
+    #themeButton { display:none; }
+    .tv-header-title { grid-column:3; justify-self:end; direction:rtl; color:#eef0f6; font-size:11px; font-weight:800; white-space:nowrap; }
+    .tv-header-title::after { content:'⌄'; padding-right:5px; color:var(--tv-muted); }
+
+    main { padding:0; }
+    .hero { display:block; }
+    .hero .summary-card { display:none; }
+    .player-card:not(.is-open) { display:none; }
+    .player-card.is-open { position:fixed; inset:0; z-index:100; display:flex; flex-direction:column; width:100%; height:100%; border:0; border-radius:0; background:#05070b; box-shadow:none; overflow:hidden; animation:player-enter .16s cubic-bezier(.2,.75,.25,1); }
+    .player-card.is-open .player-stage { flex:1 1 auto; min-height:0; width:100%; height:100%; aspect-ratio:auto; border-radius:0; background:#000; }
+    .player-card.is-open .player-stage::before { display:none; }
+    .player-card.is-open .empty-player { background:#05070b; }
+    .player-card.is-open .player-info { position:absolute; z-index:5; right:0; bottom:0; left:0; padding:18px clamp(18px,4vw,66px); color:#fff; background:rgba(4,7,13,.88); border-top:1px solid rgba(255,255,255,.14); }
+    .player-card.is-open .player-info { transition:opacity .2s ease, transform .2s ease, visibility .2s ease; }
+    .player-card.is-open.controls-hidden .player-info { opacity:0; transform:translateY(105%); visibility:hidden; pointer-events:none; }
+    .player-card.is-open .eyebrow, .player-card.is-open .status-line { color:#d1d7e0; }
+    .player-card.is-open .status-dot.ready { background:#5ee4bf; }
+    .player-card.is-open .icon-button { width:46px; min-height:46px; border:1px solid rgba(255,255,255,.25); color:#fff; background:#181e2b; }
+    .player-card.is-open .icon-button:hover, .player-card.is-open .icon-button:focus { border-color:var(--tv-accent); background:#343b4c; }
+    body.is-player-open { overflow:hidden; }
+
+    .catalog { margin:0; padding:8px 0 0; border:0; border-radius:0; background:transparent; box-shadow:none; }
+    .catalog-head { min-height:26px; padding:0 2px; }
+    .catalog-head h2 { color:var(--tv-text); font-size:12px; font-weight:800; }
+    .catalog-count { color:var(--tv-muted); font-size:10px; }
+    .search-wrap { display:block; width:min(100%,560px); margin:7px 0 10px; }
+    .catalog.search-open .search-wrap { display:block; }
+    .search-input { min-height:42px; background:#1a202d; border:1px solid rgba(255,255,255,.33); border-radius:4px; color:#fff; }
+    .filter-row { display:flex; margin:7px 0 9px; padding:0 1px 4px; }
+    .catalog.filters-open .filter-row { display:flex; }
+    .filter-chip { min-height:31px; border:1px solid rgba(255,255,255,.25); border-radius:3px; color:var(--tv-muted); background:#1a202d; }
+    .filter-chip.active { color:#fff; background:var(--tv-accent); border-color:var(--tv-accent); box-shadow:none; }
+    .smart-promo { display:flex; align-items:center; justify-content:space-between; grid-column:1 / -1; min-height:54px; padding:10px 14px; color:#fff; background:linear-gradient(100deg,#074b45,#027e6d 46%,#19384b); border:1px solid rgba(123,255,226,.25); border-radius:4px; overflow:hidden; }
+    .smart-promo b { font-size:12px; }
+    .smart-promo span { color:#bffce9; font-size:10px; font-weight:800; }
+    .smart-promo .promo-mark { font-size:20px; color:#e9fff9; letter-spacing:-1px; }
+    .channels-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:8px; padding:0 0 8px; }
+    .channel-card { min-height:116px; height:clamp(116px,28vw,172px); padding:8px; color:var(--tv-text); background:var(--tv-card); border:1px solid var(--tv-stroke); border-radius:5px; box-shadow:none; transition:transform .12s ease, border-color .12s ease, background .12s ease; }
+    .channel-card:hover { transform:none; color:#fff; border-color:var(--tv-stroke); background:var(--tv-card); box-shadow:none; }
+    .channel-card:focus, .channel-card.is-tv-focus, .channel-card.is-active { z-index:2; transform:scale(1.02); border:3px solid var(--tv-accent); outline:0; background:var(--tv-card-active); box-shadow:0 0 0 2px rgba(237,85,118,.2); }
+    .card-media { flex:1; min-height:0; height:auto; background:transparent; border-radius:0; }
+    .card-media img { width:78%; height:66%; max-width:132px; max-height:90px; padding:0; object-fit:contain; }
+    .channel-monogram { width:54px; height:42px; border-radius:3px; background:linear-gradient(135deg,#5948b4,#a769db); font-size:13px; }
+    .card-badge { display:none; }
+    .card-badge.new { display:block; top:5px; left:5px; right:auto; padding:3px 5px; border:0; border-radius:3px; background:#9f711b; color:#fff5d4; font-size:8px; }
+    .favorite-button { top:5px; bottom:auto; left:5px; width:24px; height:24px; color:#c7ccda; background:transparent; border:0; border-radius:0; opacity:.72; backdrop-filter:none; }
+    .favorite-button.active { color:#ffd064; background:transparent; }
+    .card-badge.new + .channel-monogram + img ~ .favorite-button { left:auto; right:5px; }
+    .card-name { min-height:18px; margin:5px 0 0; color:#f5f6fa; text-align:center; font-size:10px; line-height:1.25; font-weight:700; -webkit-line-clamp:1; }
+    .card-subtitle { display:none; }
+    .empty-results { color:var(--tv-muted); background:#1b2130; border:1px dashed rgba(255,255,255,.28); border-radius:4px; }
+    footer { display:none; }
+
+    .tv-bottom-nav { position:fixed; z-index:50; right:max(8px,env(safe-area-inset-right)); bottom:max(8px,env(safe-area-inset-bottom)); left:max(8px,env(safe-area-inset-left)); display:grid; grid-template-columns:repeat(4,1fr); min-height:62px; padding:5px 8px; background:#202635; border-top:1px solid rgba(255,255,255,.08); box-shadow:0 -7px 25px rgba(0,0,0,.25); }
+    .tv-nav-button { display:grid; gap:2px; place-content:center; min-height:49px; padding:2px; cursor:pointer; color:#8f96a5; background:transparent; border:0; font-size:9px; font-weight:700; }
+    .tv-nav-button .nav-icon { display:block; min-height:17px; font-size:18px; line-height:17px; }
+    .tv-nav-button.active, .tv-nav-button:focus { color:var(--tv-accent); outline:0; }
+    .tv-nav-button:focus { background:#2d3445; box-shadow:inset 0 0 0 2px var(--tv-accent); }
+    .tv-bottom-nav[hidden] { display:none !important; }
+    .channels-grid.grid-enter { animation:grid-enter .15s ease-out; }
+
+    @keyframes player-enter { from { opacity:.3; transform:scale(.992); } to { opacity:1; transform:scale(1); } }
+    @keyframes grid-enter { from { opacity:.55; transform:translateY(5px); } to { opacity:1; transform:translateY(0); } }
+
+    @media (max-width:599px) { .shell { max-width:430px; margin:auto; padding-right:10px; padding-left:10px; } .topbar .shell { padding-right:12px; padding-left:12px; } .catalog-head { padding-top:2px; } }
+    @media (min-width:600px) { body { padding-bottom:0; } .channels-grid { grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; } .channel-card { height:clamp(134px,17vw,190px); padding:11px; } .card-name { font-size:12px; } .tv-bottom-nav { right:50%; left:auto; width:470px; transform:translateX(50%); border:1px solid rgba(255,255,255,.1); border-radius:10px; } }
+    @media (min-width:1100px) { .channels-grid { grid-template-columns:repeat(7,minmax(0,1fr)); gap:16px; } .catalog { padding-top:15px; } .catalog-head h2 { font-size:15px; } .channel-card { height:clamp(150px,12.5vw,210px); } .card-name { font-size:13px; } .tv-bottom-nav { min-height:70px; } .tv-nav-button { min-height:57px; font-size:11px; } }
+    @media (min-width:1600px) { .channels-grid { grid-template-columns:repeat(8,minmax(0,1fr)); } }
+    @media (prefers-reduced-motion:reduce) { .channel-card { transition:none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a href="#top" class="brand" aria-label="AYR TV">
+        <span class="brand-mark">AYR</span>
+        <span><span class="brand-name">AYR TV</span><span class="brand-sub">بث مباشر، بشكل أسرع</span></span>
+      </a>
+      <div class="top-actions">
+        <button class="soft-button" id="favoritesOnlyButton" type="button" aria-pressed="false">★ المفضلة</button>
+        <button class="icon-button" id="themeButton" type="button" aria-label="تبديل المظهر" title="تبديل المظهر">☼</button>
+      </div>
+      <div class="tv-header-title" aria-hidden="true">قنوات TV</div>
+    </div>
+  </header>
+
+  <main id="top" class="shell">
+    <section class="hero" aria-label="المشغل">
+      <section class="player-card">
+        <div class="player-stage" id="playerStage">
+          <div class="live-indicator"><span class="pulse"></span>مباشر</div>
+          <div class="empty-player" id="emptyPlayer">
+            <div class="empty-icon">▶</div>
+            <h1>اختر قناة وابدأ المشاهدة</h1>
+            <p>لا يتم تحميل أي بث قبل اختيارك، لتبقى الصفحة خفيفة وسريعة.</p>
+          </div>
+          <video id="liveVideo" controls preload="auto" playsinline webkit-playsinline hidden aria-label="مشغل البث المباشر"></video>
+          <iframe id="channelFrame" tabindex="-1" title="مشغل القناة" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen hidden></iframe>
+        </div>
+        <div class="player-info">
+          <div>
+            <div class="eyebrow">يتم الآن</div>
+            <h1 class="now-title" id="nowTitle">جاهز للمشاهدة</h1>
+            <div class="status-line" aria-live="polite"><span id="statusDot" class="status-dot ready"></span><span id="statusText">اختر قناة من القائمة بالأسفل</span></div>
+          </div>
+          <div class="player-actions">
+            <button class="icon-button" id="closePlayerButton" type="button" title="العودة إلى القنوات" aria-label="العودة إلى القنوات">‹</button>
+            <button class="icon-button" id="favoriteNowButton" type="button" title="إضافة إلى المفضلة" aria-label="إضافة القناة إلى المفضلة" disabled>☆</button>
+            <button class="icon-button" id="retryButton" type="button" title="إعادة تحميل البث" aria-label="إعادة تحميل البث" disabled>↻</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="summary-card">
+        <div>
+          <div class="eyebrow">تجربة محسّنة</div>
+          <h2>قنواتك في مكان واحد</h2>
+          <p>واجهة خفيفة، بحث فوري، ومفضلة دائمة. التبديل بين القنوات يحرّر مشغل البث السابق لتقليل استهلاك الذاكرة.</p>
+          <div class="metrics">
+            <div class="metric"><b id="totalCount">63</b><span>قناة محفوظة</span></div>
+            <div class="metric"><b id="favoriteCount">0</b><span>في المفضلة</span></div>
+          </div>
+        </div>
+        <div class="summary-note">يعيد المشغّل المحاولة تلقائياً عند انقطاع الشبكة المؤقت، ويحفظ القناة الأخيرة والمفضلة على هذا الجهاز.</div>
+      </aside>
+    </section>
+
+    <section class="catalog" aria-label="قائمة القنوات">
+      <div class="catalog-head">
+        <h2>استكشف القنوات</h2>
+        <span class="catalog-count" id="catalogCount"></span>
+      </div>
+      <label class="search-wrap" for="searchInput">
+        <span>⌕</span>
+        <input class="search-input" id="searchInput" type="search" autocomplete="off" placeholder="ابحث باسم القناة…">
+      </label>
+      <div class="filter-row" id="filterRow" role="toolbar" aria-label="تصنيفات القنوات"></div>
+      <div class="smart-promo" aria-label="تجربة AYR TV السريعة">
+        <span class="promo-mark">AYR+</span><b>تشغيل سريع وسلس للتلفزيون الذكي</b><span>LIVE</span>
+      </div>
+      <div class="channels-grid" id="channelsGrid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <nav class="tv-bottom-nav" hidden aria-hidden="true" aria-label="التنقل الرئيسي">
+    <button class="tv-nav-button active" id="homeNavButton" type="button"><span class="nav-icon">⌂</span><span>الرئيسية</span></button>
+    <button class="tv-nav-button" id="searchNavButton" type="button"><span class="nav-icon">⌕</span><span>بحث</span></button>
+    <button class="tv-nav-button" id="favoritesNavButton" type="button"><span class="nav-icon">☆</span><span>المفضلة</span></button>
+    <button class="tv-nav-button" id="moreNavButton" type="button"><span class="nav-icon">☰</span><span>المزيد</span></button>
+  </nav>
+
+  <footer class="shell">AYR TV — القنوات وروابط البث محفوظة داخل التطبيق. جودة واستمرارية البث تعتمد على مزوّد كل قناة واتصال الإنترنت.</footer>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* Small runtime fallbacks for TV browsers that support ES6 but miss newer DOM helpers. */
+      if (!Object.assign) {
+        Object.assign = function(target) {
+          for (let index = 1; index < arguments.length; index += 1) {
+            const source = arguments[index] || {};
+            for (const key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key]; }
+          }
+          return target;
+        };
+      }
+      if (!Array.prototype.find) {
+        Array.prototype.find = function(predicate) { for (let index = 0; index < this.length; index += 1) { if (predicate(this[index], index, this)) return this[index]; } return undefined; };
+      }
+      if (!Array.prototype.includes) {
+        Array.prototype.includes = function(value) { return this.indexOf(value) !== -1; };
+      }
+      if (!String.prototype.includes) {
+        String.prototype.includes = function(value) { return this.indexOf(value) !== -1; };
+      }
+      if (!Element.prototype.replaceChildren) {
+        Element.prototype.replaceChildren = function() { while (this.firstChild) this.removeChild(this.firstChild); for (let index = 0; index < arguments.length; index += 1) this.appendChild(arguments[index]); };
+      }
+      if (!Element.prototype.append) {
+        const appendNode = function() { for (let index = 0; index < arguments.length; index += 1) this.appendChild(arguments[index].nodeType ? arguments[index] : document.createTextNode(String(arguments[index]))); };
+        Element.prototype.append = appendNode;
+        if (window.DocumentFragment && !DocumentFragment.prototype.append) DocumentFragment.prototype.append = appendNode;
+      }
+      if (!Element.prototype.closest) {
+        Element.prototype.closest = function(selector) { let node = this; while (node && node.nodeType === 1) { if (node.matches ? node.matches(selector) : false) return node; node = node.parentElement; } return null; };
+      }
+
+      const channels = [
+        {id:'mowselya',n:'قناة الموصلية',k:'Al Mowselya',u:'https://live.kwikmotion.com/alaraby1live/alaraby_abr/alaraby1publish/alaraby1_360p/chunks.m3u8',l:'https://tvnoov.com/images/iraq/almowselya_tv.jpg',c:'iraq'},
+        {id:'rudaw',n:'قناة رووداو',k:'Rudaw TV',u:'https://live.rudaw.net/hls/rudaw-tv/master.m3u8',l:'https://rudaw.net/_next/static/media/rudaw_logo_white.7b074ac3.svg',c:'news'},
+        {id:'nrt',n:'قناة إن آر تي',k:'NRT TV',u:'https://live20.bozztv.com/giatv/giatv-nrt/nrt/chunks.m3u8',l:'https://images.ntviraq.com/wene/logo.png',c:'iraq'},
+        {id:'aljazeera',n:'قناة الجزيرة',k:'Al Jazeera',u:'https://live-hls-web-aja.getaj.net/AJA/02.m3u8',l:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkW__-L6Gz_xXGrYg35XByUrTcPA8Hiwob_z7P4iB3GA&s=10',c:'news'},
+        {id:'alhadath',n:'قناة الحدث',k:'Al Hadath',u:'https://live.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8',l:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQL9ghpxFe2DqzjC9K6OYAU6xi1uw5C7Wrp2L357HOl1g&s=10',c:'news'},
+        {id:'channel8',n:'تشانل 8',k:'Channel 8',u:'https://live.channel8.com/Channel8-Kurdish/index.fmp4.m3u8',l:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsi3AjZcKTGTJMGqb91z7YZO0--BLn_AI2ro2sca6FMg&s=10',c:'iraq'},
+        {id:'zagros',n:'زاغروس تي في',k:'Zagros TV',u:'https://5a3ed7a72ed4b.streamlock.net/zagrostv/SMIL:myStream.smil/playlist.m3u8',l:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ377ExrgNtJGEQVVqRzVk6s29d_JfRQxUq3MIPlnHliw&s=10',c:'iraq'},
+        {id:'kurdsat',n:'كوردسات',k:'Kurdsat',u:'https://hlspackager.akamaized.net/live/DB/KURDSAT_HD/HLS/KURDSAT_HD-mp4a_128000_eng=20000.m3u8',l:'https://www.kurdsat.tv/_next/image?url=https%3A%2F%2Fportal.kurdsat.tv%2Fuploads%2Flogo_c20f3dd435.png&w=96&q=75',c:'iraq'},
+        {id:'gali-kurdistan',n:'گەلي كوردستان',k:'Gali Kurdistan',u:'https://live.host247.net/gk/gksat/playlist.m3u8',l:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8JClNUJHVPpZO3Yy1tyrMopoy-A9tRtH5XWvCvNUKPA&s=10',c:'iraq'},
+        {id:'kirkuk-tv',n:'تلفزيون كركوك',k:'Kirkuk TV',u:'https://live.kirkuklive.live/hls/stream/index.m3u8',l:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSezjBsxH5H_hbDvQQmNtQIAHGZMyCuKd_mqw0XZJPQWw&s=10',c:'iraq'},
+        {id:'waar',n:'قناة وار',k:'Waar TV',u:'https://live.kwikmotion.com/waarmedialive/waarmedia.smil/waarmediapublish/waarmedia_source/chunks.m3u8',l:'https://www.waarmedia.com/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FWAAR.6bd1fcbb.png&w=128&q=75',c:'iraq'},
+        {id:'rt-arabic',n:'روسيا اليوم',k:'RT Arabic',u:'https://rt-arb.rttv.com/dvr/rtarab/playlist.m3u8',l:'https://ar.russiatoday.com/static/projects/assets/img/logo-main.svg',c:'news'},
+        {id:'sky-news',n:'سكاي نيوز عربية',k:'Sky News Arabia',u:'https://live-stream.skynewsarabia.com/c-horizontal-channel/horizontal-stream/index__6.m3u8',l:'https://www.skynewsarabia.com/asset/1643203811/18.2.1/assets/img/sna_logo/header_logo_color.svg',c:'news'},
+        {id:'al-arabiya',n:'قناة العربية',k:'Al Arabiya',u:'https://live.alarabiya.net/alarabiapublish/alarabiya.smil/alarabiapublish/alarabiya_720p/chunks.m3u8',l:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR80yRepTz6mfr_2o-lZzHk0o_iKriPD71wqR35mWiLQQ&s=10',c:'news'},
+        {id:'ava',n:'قناة آفا',k:'AVA TV',u:'https://ava4.store/upload/ava.m3u8',l:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTL-8LFEjNYjY-O81ArwXpV8Y-pZoWjSELMlLxDJX95MA&s=10',c:'iraq'},
+        {id:'kurdmax',n:'قناة كوردماكس',k:'Kurdmax TV',u:'https://stream.kurdmax.tv/app/kurdmax-sorani1/medialist_917977731947844006_hls.m3u8',l:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREo-1x3bbyq4xG19y3NT-WbFUWYlgO7ULlcCpb2Ti4ew&s=10',c:'entertainment'},
+        {id:'shams',n:'قناة شمس',k:'Shams TV',u:'https://stream.shams.tv/hls/0/stream.m3u8',l:'https://shams.tv/_next/static/media/logo.fa219549.svg',c:'iraq'},
+        {id:'k24',n:'كردستان 24',k:'Kurdistan 24',u:'https://hlspackager.akamaized.net/live/DB/K24/HLS/K24-avc1_2500000=10002,mp4a_128000=20000.m3u8',l:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkNVgcwtuwDmzqUKCqVtvabLWOvSSEed2JoXaoau1Vww&s=10',c:'news'},
+        {id:'asharq',n:'قناة الشرق',k:'Asharq',u:'https://svs.itworkscdn.net/bloomberarlive/bloomberg.smil/bloomberarpublish/bloomberg_source/chunks_dvr.m3u8',l:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCYqDIF2Terwm5y2f-euUS_zqQDPsxtYOKyH6hPn1FgA&s=10',c:'news'},
+        {id:'cnbc',n:'CNBC العربية',k:'CNBC Arabia',u:'https://cnbc-live.akamaized.net/cnbc/cnbcSource/cnbc_480p/chunks.m3u8',l:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSeGEx1FwAMn1QfjfQCs6OWRvK6rNamHqLuepYWuIERRQ&s=10',c:'news'},
+        {id:'mayadeen',n:'قناة الميادين',k:'Al Mayadeen',u:'https://mdnlv.cdn.octivid.com/almdn/smil:mpegts.stream.smil/chunklist_b400000.m3u8',l:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQR7jtU-2IH-s9HfKfTl7s5Td7fN-6QqNECFrW7-L8TZQ&s=10',c:'news'},
+        {id:'sharqiya-news',n:'الشرقية نيوز',k:'Al Sharqiya News',u:'https://indexforce.com/tvhighres/mystream/chunklist_w1018574760.m3u8',l:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrJOAzRtkhhYumqu4jisNncOAHlwTzn6z3YEfVzWdViQ&s=10',c:'news'},
+        {id:'iraqia-news',n:'العراقية الإخبارية',k:'Iraqia News',u:'https://imn-live.esite-lab.com/hls/iraqia-news.m3u8',l:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRUInx3pYP1BSPdIZLMjHrnIJWy93pcQqe1iG3YfGpUw&s=10',c:'news'},
+        {id:'iraqia-general',n:'العراقية العامة',k:'Iraqia General',u:'https://imn-live.esite-lab.com/hls/iraqia-1.m3u8',l:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUZoMmts_NE0EfexcwzSNI2YLDwhL6dzn1NswInSDCNw&s=10',c:'iraq'},
+        {id:'iraq24',n:'عراق 24',k:'Iraq 24',u:'https://ghaasiflu.online/Iraq24/tracks-v1a1/mono.m3u8',l:'https://iraq24hd.com/images/iraq24.png',c:'iraq'},
+        {id:'saudi-quran',n:'قناة مكة المكرمة',k:'Saudi Quran',u:'https://win.holol.com/live/quran/playlist.m3u8',l:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-OXqf1FdhdDsT9HW60jTEJLJInlPdUWyLrp-nfruUDQ&s=10',c:'religious'},
+        {id:'saudi-sunnah',n:'قناة السنة النبوية',k:'Saudi Sunnah',u:'https://kurdtips.uno/live/proxy.php?url=http%3A%2F%2Fm.live.net.sa%3A1935%2Flive%2Fsunnah%2Fplaylist.m3u8&ext=.m3u8',l:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6J75HzpSRMz2cCApaigTilSJ0kVv-ZTjHU_uBLiZ6gg&s=10',c:'religious'},
+        {id:'amozhgary',n:'ئامۆژگاري',k:'Amozhgary TV',u:'https://app-live.org/live/3268334b/index.m3u8',l:'https://i.postimg.cc/jR7GsS7B/Amozhgary-TV.png',c:'education'},
+        {id:'amozhgary-academy',n:'ئامۆژگاری ئەکادیمیای',k:'Amozhgary Academy',u:'https://app-live.org/live/a267c1b3/index.m3u8',l:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNoyda9LS_kVcCy3ILm4dbIXjZWcmt4bPIERO5jMKtThE9huE37wXrxRVF&s=10',c:'education'},
+        {id:'iraqia-sport',n:'العراقية الرياضية',k:'Iraqia Sports',u:'https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8?sid=rdmcy5e6mok2j3ab',l:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyCg7d24Q4ZFawISBBOnD_h87oivzmaJO-lkKEO5uyqQ&s=10',c:'sport'},
+        {id:'bein',n:'beIN SPORTS',k:'بي إن سبورت',u:'https://edge22.776740.ir.cdn.ir/hls2/bein1.m3u8',l:'https://www.beinsports.com/_next/static/media/bein_logo.af017869.webp?ver=03-06-2025?w=256&q=75',c:'sport'},
+        {id:'kora-city',n:'Kora city',k:'كورا سيتي',u:'https://cb.deveab.online/nbvfoh2_720/index.m3u8',l:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGKr067677egetPLShyznuOo5erHEVpdtgRvMSEUmFeA&s=10',c:'sport'},
+        {id:'korax90',n:'Korax90',k:'كورا 90',u:'https://2.simoplay.com/my-hls/h9asfma10d5.m3u8',l:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTC8whBO-jTzLpIRXpVaS8jBJWI-VWTZLpzZjQzMRkBJw&s=10',c:'sport'},
+        {id:'fussball',n:'Fussball TV',k:'فوتبول تي في',u:'https://edge22.776740.ir.cdn.ir/hls2/rasf1.m3u8',l:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-O_R-XpIUeJ5sVsBmnBsADwMSri0o5Q-d1sS53wnvHg&s=10',c:'sport'},
+        {id:'kuwait-sport-1',n:'كويت سبورت 1',k:'KWT Sport 1',u:'https://kwtsplta.cdn.mangomolo.com/spl/smil:spl.stream.smil/chunklist_b900000_t64MzYwcA==.m3u8',l:'https://admango.cdn.mangomolo.com/analytics/uploads/195/695a010b91.JPG',c:'sport'},
+        {id:'kuwait-sport-2',n:'كويت سبورت 2',k:'KWT Sport 2',u:'https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist_b900000_t64MzYwcA==.m3u8',l:'https://admango.cdn.mangomolo.com/analytics/uploads/195/695a011c11.JPG',c:'sport'},
+        {id:'jordan-sport',n:'الأردن الرياضية',k:'Jordan Sport',u:'https://jrtv-live.ercdn.net/jordansporthd/jordansporthd_480p.m3u8?rid=37acbd857c12cbcf6da608806266270d',l:'https://zdzdwenk54sh.merlincdn.net/content/j/-y/413703/logo_50.png?v=638912734410541266',c:'sport'},
+        {id:'nrt-sport',n:'قناة إن آر تي الرياضية',k:'NRT Sport',u:'https://kurdtips.uno/live/proxy.php?url=https%3A%2F%2Flive.kurdtips.uno%2Fproxy.php%3Furl%3Dhttp%253A%252F%252Fline.127-cloudfront.xyz%252Flive%252Faeb4df2522%252Fdcee39b551%252F1858985.m3u8%26ext%3D.m3u8&ext=.m3u8',l:'https://rashaba.com/assets/images/ch_logo/nrt_sport_v1.webp',c:'sport'},
+
+        {id:'shoof',n:'الشوف',k:'Shoof',u:'https://shoof.alkass.net/',l:'',c:'entertainment',added:true},
+        {id:'alkass-1',n:'الكاس 1',k:'Al Kass 1',u:'https://shoofwebsite-static-dr.alkass.net/live?ch=one',l:'https://th.bing.com/th/id/OIP.Ey86W5G5FnySJfWz-UbdbQHaFj?w=236&h=180&c=7&r=0&o=7&pid=1.7&rm=3',c:'sport',added:true},
+        {id:'afarin',n:'افرين',k:'Afarin',u:'https://5dcabf026b188.streamlock.net/afarinTV/livestream/chunklist_w1073444431.m3u8',l:'https://online-television.com/uploads/posts/2026-04/thumbs/afarinkidstv_093767dc.webp',c:'kids',added:true},
+        {id:'alrasheed',n:'الرشيد',k:'Al Rasheed',u:'https://media1.livaat.com/static/AL-RASHEED-HD.m3u8?hls_ctx=096146f1',l:'https://online-television.com/uploads/posts/2026-04/thumbs/alrasheedmedia_0a038b53.webp',c:'iraq',added:true},
+        {id:'alsharqiya',n:'الشرقية',k:'Al Sharqiya',u:'https://5d94523502c2d.streamlock.net/home/mystream/chunklist_w283794143.m3u8',l:'https://online-television.com/uploads/posts/2026-04/thumbs/alsharqiyatube_ec8e0e14.webp',c:'iraq',added:true},
+        {id:'al-arabiya-sport',n:'العربية الرياضية',k:'Al Arabiya Sports',u:'https://live.alarabiya.net/alarabiapublish/alarabiya.smil/alarabiapublish/alarabiya_720p/chunks.m3u8',l:'https://online-television.com/uploads/posts/2026-05/thumbs/alarabiya_6f7d9bf0.webp',c:'sport',added:true},
+        {id:'bahrain-sport-1',n:'البحرين الرياضية 1',k:'Bahrain Sport 1',u:'https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/chunklist_w1359376263_b978000.m3u8',l:'https://online-television.com/uploads/posts/2026-04/thumbs/bahrainsports_09a629c7.webp',c:'sport',added:true},
+        {id:'bahrain-sport-2',n:'البحرين الرياضية 2',k:'Bahrain Sport 2',u:'https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/chunklist_w10154281_b978000.m3u8',l:'https://online-television.com/uploads/posts/2026-04/thumbs/bahrainsports_09a629c7_2.webp',c:'sport',added:true},
+        {id:'bahrain-tv',n:'البحرين',k:'Bahrain TV',u:'https://5c7b683162943.streamlock.net/live/ngrp:bahraintvmain_all/playlist.m3u8',l:'https://online-television.com/uploads/posts/2026-04/thumbs/btvbh_6b2f91f7.webp',c:'general',added:true},
+        {id:'atfal-wa-mawaheb',n:'أطفال ومواهب',k:'Atfal wa Mawaheb',u:'https://5aafcc5de91f1.streamlock.net/atfal1.com/atfal2/chunklist_w428253883.m3u8',l:'https://online-television.com/uploads/posts/2026-04/thumbs/atfalwamwaheb_0a22da57.webp',c:'kids',added:true},
+        {id:'iqraa',n:'اقرأ',k:'Iqraa',u:'https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv1/playlist/2.m3u8',l:'https://online-television.com/uploads/posts/2026-04/thumbs/iqraa_65e18f64.webp',c:'religious',added:true},
+        {id:'amman-tv',n:'عمان TV',k:'Amman TV',u:'https://ammantv-live.ercdn.net/ammantvhd/ammantvhd_480p.m3u8',l:'https://online-television.com/uploads/posts/2026-04/thumbs/ammantv_e69f70a9.webp',c:'general',added:true},
+        {id:'al-shallal',n:'هلال',k:'Al Shallal',u:'https://amg01480-alshallalfze-alshallal-ono-q0hfg.amagi.tv/360p-cc/index.m3u8',l:'https://online-television.com/uploads/posts/2026-05/thumbs/alshallaltv_c2ac32af.webp',c:'entertainment',added:true},
+        {id:'asharq-discovery',n:'الشرق ديسكفري',k:'Asharq Discovery',u:'https://svs.itworkscdn.net/asharqdiscoverylive/asharqd.smil/asharqdiscoverypublish/asharqd_480p/chunks_dvr.m3u8',l:'https://online-television.com/uploads/posts/2026-04/thumbs/asharqdiscovery_16fa9935.webp',c:'education',added:true},
+        {id:'barca-tv',n:'برشلونة',k:'Barça TV',u:'https://amg17560-fcb-amg17560c2-rakuten-es-4889.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg17560-fcbarcelona-topbarcaspanish-rakutenes/cb543e1f796c678d9dd43e64d1ef47a6f94b1fde1d6988693eb5518975d1073edce2a59caa08ff16388f1ede7f0a66413a3e951fda77118fd87eb141453c5728cfffe729a2c05616b7db083429b56a062a866a68ac39437ed0e21f48a238b6720a5aa82a66443d80b846ac7352db80148b61299bce8c37683f03409a5e5afba358b38ab50a5ad969a1af1c56953145f59643cad049b386d35d834bd471f3099c93a68ace19d782c27eab02e6360c0b7a2ccad87dc6fb5bdcb4f2acdefa0b4a6f2f17828a81ff5f4ee92d217dcb8f003bf89d69aaa83688614dd0682ec6e142ef4eb80baeed0ccfc50e5627335b85f6210402b2e7a986b15561fe0e73c59807c99604f3635a67b0def5205b00f1dbeb5ee8e2069fb76ca7b56e153cc1957f3cfcd89ec2bf97439029cb88a1d66d0206540d0c8252b5892df51d9d29f880437a1c7a4da3cc019fc6c108642b0fa7904ed8162cbcd9a08acb416e99375509be2091702d58e118203ce924f29f7c4b8c25018a7c7dd850278f4ff9f77da0f795b5486bfb8e8771fe69eea7039da351fe236f0f4296f62b1014192d9ebe285d7e29b1308eb9fde8790d0ffbe48daf90215f290d57035cc5b29d3ff1e7ed201e04ce40296660627ebb0dd57bd01346063ab370f6a80e71c54b611aefa93b524d7fd4af958494ddde4ba575b09ea56fcf5aecee7580638fa761f42574a7219b794d7681cb8d75/186/640x360_1442883/index.m3u8',l:'https://tvnoov.com/images/span/BarcaTV-en-directo.webp',c:'sport',added:true},
+        {id:'mbc3',n:'MBC 3',k:'MBC 3',u:'https://kurdtips.uno/live/proxy.php?url=https%3A%2F%2Fshd-gcp-live.edgenextcdn.net%2Flive%2Fbitmovin-mbc-3-usa%2F5d58265a862a476dc7f97694addb5ded%2Findex.m3u8&ext=.m3u8',l:'https://tvnoov.com/images/emarat/skhar/Mb3_tv.jpg',c:'kids',added:true},
+        {id:'mbc-drama',n:'MBC دراما',k:'MBC Drama',u:'https://kurdtips.uno/live/proxy.php?url=https%3A%2F%2Fshd-gcp-live-orng.shahid.net%2Flive%2Fbitmovin-mbc-drama%2F2c28a458e2f3253e678b07ac7d13fe71%2Findex.m3u8&ext=.m3u8',l:'https://tvnoov.com/images/emarat/skhar/mb_drm.jpg',c:'entertainment',added:true},
+        {id:'mbc4',n:'MBC 4',k:'MBC 4',u:'https://kurdtips.uno/live/proxy.php?url=https%3A%2F%2Fshd-gcp-live.edgenextcdn.net%2Flive%2Fbitmovin-mbc-4%2F24f134f1cd63db9346439e96b86ca6ed%2Findex.m3u8&ext=.m3u8',l:'https://tvnoov.com/images/emarat/skhar/Mb4_tv.jpg',c:'entertainment',added:true},
+        {id:'mbc1',n:'MBC 1 HD',k:'MBC 1',u:'https://kurdtips.uno/live/proxy.php?url=https%3A%2F%2Fshd-gcp-live.lg.mncdn.com%2Flive%2Fbitmovin-mbc-1%2F15cf99af5de54063fdabfefe66adc075%2Findex.m3u8&ext=.m3u8',l:'https://tvnoov.com/images/emarat/skhar/mb1_tv.jpg',c:'entertainment',added:true},
+        {id:'mbc-bollywood',n:'MBC Bollywood',k:'MBC Bollywood',u:'https://kurdtips.uno/live/proxy.php?url=https%3A%2F%2Fshd-gcp-live.edgenextcdn.net%2Flive%2Fbitmovin-mbc-bollywood%2F546eb40d7dcf9a209255dd2496903764%2Findex.m3u8&ext=.m3u8',l:'https://tvnoov.com/images/emarat/skhar/MbcBolyod.jpg',c:'entertainment',added:true},
+        {id:'mbc-masr',n:'MBC مصر',k:'MBC Masr',u:'https://kurdtips.uno/live/proxy.php?url=https%3A%2F%2Fshd-gcp-live.lg.mncdn.com%2Flive%2Fbitmovin-mbc-masr%2F956eac069c78a35d47245db6cdbb1575%2Findex.m3u8&ext=.m3u8',l:'https://tvnoov.com/images/emarat/skhar/mbmsr.jpg',c:'entertainment',added:true},
+        {id:'mbc5',n:'MBC 5',k:'MBC 5',u:'https://kurdtips.uno/live/proxy.php?url=https%3A%2F%2Fshd-gcp-live.edgenextcdn.net%2Flive%2Fbitmovin-mbc-5%2Fee6b000cee0629411b666ab26cb13e9b%2Findex.m3u8&ext=.m3u8',l:'https://tvnoov.com/images/emarat/skhar/mb5_tv.jpg',c:'entertainment',added:true},
+        {id:'alsumaria',n:'السومرية',k:'Al Sumaria',u:'https://edge.fastpublish.me/live/tracks-v3a1/mono.m3u8',l:'https://tvnoov.com/images/iraq/samo_tv.jpg',c:'iraq',added:true},
+        {id:'dijlah',n:'الدجلة',k:'Dijlah TV',u:'https://ghaasiflu.online/Dijlah/tracks-v1a1/mono.m3u8',l:'https://tvnoov.com/images/iraq/dijlah_tv.jpg',c:'iraq',added:true},
+        {id:'bab-al-hara',n:'قناة باب الحارة',k:'Bab Al Hara',u:'https://kurdtips.uno/live/proxy.php?url=https%3A%2F%2Fshd-amg-fast.edgenextcdn.net%2Ftx010%2F720p-d%2Findex.m3u8&ext=.m3u8',l:'https://shahid.mbc.net/mediaObject/c70e4088-d219-44c9-a998-0fca701ad0b5?width=144&version=1&type=avif&q=80',c:'entertainment',added:true},
+        {id:'mbc-iraq',n:'MBC العراق',k:'MBC Iraq',u:'https://kurdtips.uno/live/proxy.php?url=https%3A%2F%2Fshd-gcp-live.edgenextcdn.net%2Flive%2Fbitmovin-mbc-iraq%2Fe38c44b1b43474e1c39cb5b90203691e%2Findex.m3u8&ext=.m3u8',l:'https://shahid.mbc.net/mediaObject/27b098dd-07ae-4264-9ac2-47da7d720740?height=auto&width=288&croppingPoint=&version=1&type=webp',c:'iraq',added:true},
+        {id:'fifa-plus',n:'قناة الفيفا',k:'FIFA+',u:'https://kurdtips.uno/live/proxy.php?url=https%3A%2F%2Fshd-gcp-live.edgenextcdn.net%2Flive%2Fbitmovin-fifa-plus%2Fcbf387ad92f13b24a3be8a5c99e77835%2Findex.m3u8&ext=.m3u8',l:'https://shahid.mbc.net/mediaObject/dcd06e74-78eb-4d5b-af97-3c6fea8cad5c?height=auto&width=288&croppingPoint=&version=1&type=webp',c:'sport',added:true},
+        {id:'alarabiya-hd',n:'العربية (شاهد)',k:'Al Arabiya HD',u:'https://kurdtips.uno/live/proxy.php?url=https%3A%2F%2Fshd-gcp-live.edgenextcdn.net%2Flive%2Fbitmovin-alarabiya%2F7f90de73d777d04f3dada92f90d35c44%2Findex.m3u8&ext=.m3u8',l:'https://shahid.mbc.net/mediaObject/a4c125db-ede8-4970-9eed-963948c78651?height=auto&width=288&croppingPoint=&version=1&type=webp',c:'news',added:true},
+        {id:'thikrayat',n:'قناة ذكريات',k:'Thikrayat',u:'https://kurdtips.uno/live/proxy.php?url=https%3A%2F%2Fshd-gcp-live.edgenextcdn.net%2Flive%2Fbitmovin-thikrayat%2F8cfa8fe0c96275735745b89c683b27e3%2Findex.m3u8&ext=.m3u8',l:'https://shahid.mbc.net/mediaObject/2828a599-b458-433a-ad8e-0c26114c7cf4?height=auto&width=288&croppingPoint=&version=1&type=webp',c:'entertainment',added:true}
+      ];
+
+      // Kept separately because the supplied Barça route is exceptionally long; this is its exact full route.
+      channels.find((channel) => channel.id === 'barca-tv').u = 'https://amg17560-fcb-amg17560c2-rakuten-es-4889.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg17560-fcbarcelona-topbarcaspanish-rakutenes/cb543e1f796c678d9dd43e64d1ef47a6f94b1fde1d6988693eb5518975d1073edce2a59caa08ff16388f1ede7f0a66413a3e951fda77118fd87eb141453c5728cfffe729a2c05616b7db083429b56a062a866a68ac39437ed0e21f48a238b6720a5aa82a66443d80b846ac7352db80148b61299bce8c37683f03409a5e5afba358b38ab50a5ad969a1af1c56953145f59643cad049b386d35d834bd471f3099c93a68ace19d782c27eab02e6360c0b7a2ccad87dc6fb5bdcb4f2acdefa0b4a6f2f17828a81ff5f4ee92d217dcb8f003bf89d69aaa83688614dd0682ec6e142ef4eb80baeed0ccfc50e5627335b85f6210402b2e7a986b15561fe0e73c59807c99604f3635a67b0def5205b00f1dbeb5ee8e2069fb76ca7b56e153cc1957f3cfcd89ec2bf97439029cb88a1d66d0206540d0c8252b5892df51d9d29f880437a1c7a4da3cc019fc6c108642b0fa7904ed8162cbcd9a08acb416e99375509be2091702d58e118203ce924f29f7c4b8c25018a7c7dd850278f4ff9f77da0f795b5486bfb8e8771fe69eea7039da351fe236f0f4296f62b1014192d9ebe285d7e29b1308eb9fde8790d0ffbe48daf90215f290d57035cc5b29d3ff1e7ed201e04ce40296660627ebb0dd57bd01346063ab370f6a80e71c54b611aefa93b524d7fd4af958494ddde4ba575b09ea56fcf5aecee7580638fa761f42574a7219b794d7681cb8d75/186/640x360_1442883/index.m3u8';
+
+      const labels = { all:'الكل', favorites:'المفضلة', sport:'رياضة', news:'أخبار', iraq:'عراق وكوردستان', entertainment:'ترفيه', kids:'أطفال', religious:'دينية', education:'تعليم', general:'منوعة' };
+      const filters = ['all','favorites','sport','news','iraq','entertainment','kids','religious','education','general'];
+      const storageKey = 'ayr-tv-preferences-v2';
+      const defaultState = { favorites: [], lastChannel: null, theme: 'dark', filter: 'all' };
+      let saved = loadSaved();
+      let activeFilter = filters.includes(saved.filter) ? saved.filter : 'all';
+      let currentChannel = null;
+      let hls = null;
+      let reconnectTimer = null;
+      let recoveryAttempt = 0;
+      let lastMediaRecovery = 0;
+      let lastFocusedCardId = null;
+      let stallTimer = null;
+      let lastPlaybackPoint = -1;
+      let stalledChecks = 0;
+      let nativeFallbackAttempted = false;
+      let engineWaitAttempts = 0;
+      let controlsHideTimer = null;
+      let playbackState = 'idle';
+      let playerHistoryPushed = false;
+      let historyGuardReady = false;
+      let nativeFullscreenPending = false;
+      let mediaRecoveryAttempts = 0;
+      let playerLoadToken = 0;
+      let logoObserver = null;
+      let renderedCards = [];
+      let renderedColumns = 1;
+      let lastRemoteMoveAt = 0;
+      let searchRenderFrame = null;
+      let resizeTimer = null;
+      const smartTvPattern = /SmartTV|SMART-TV|HbbTV|NetCast|Tizen|Web0S|WebOS|webOS|BRAVIA|GoogleTV|Android TV|AFT[A-Z]/i;
+      const userAgent = (navigator && navigator.userAgent) || '';
+      const isSmartTv = smartTvPattern.test(userAgent);
+      const isAppleMobile = /iPad|iPhone|iPod|Macintosh.*Mobile/i.test(userAgent);
+      const deviceMemory = Number((navigator && navigator.deviceMemory) || 0);
+      const lowMemoryDevice = isSmartTv || (deviceMemory > 0 && deviceMemory <= 4);
+
+      const $ = (selector) => document.querySelector(selector);
+      const grid = $('#channelsGrid');
+      const searchInput = $('#searchInput');
+      const filterRow = $('#filterRow');
+      const video = $('#liveVideo');
+      const frame = $('#channelFrame');
+      const emptyPlayer = $('#emptyPlayer');
+      const nowTitle = $('#nowTitle');
+      const statusText = $('#statusText');
+      const statusDot = $('#statusDot');
+      const retryButton = $('#retryButton');
+      const favoriteNowButton = $('#favoriteNowButton');
+      const favoriteCount = $('#favoriteCount');
+      const favoritesOnlyButton = $('#favoritesOnlyButton');
+      const themeButton = $('#themeButton');
+      const playerCard = $('.player-card');
+      const catalog = $('.catalog');
+      const closePlayerButton = $('#closePlayerButton');
+      const homeNavButton = $('#homeNavButton');
+      const searchNavButton = $('#searchNavButton');
+      const favoritesNavButton = $('#favoritesNavButton');
+      const moreNavButton = $('#moreNavButton');
+
+      function loadSaved() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(storageKey) || '{}');
+          return Object.assign({}, defaultState, parsed, { favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [] });
+        } catch (_) { return Object.assign({}, defaultState); }
+      }
+
+      function persist() {
+        try { localStorage.setItem(storageKey, JSON.stringify(saved)); } catch (_) { /* Private browsing may deny storage. */ }
+      }
+
+      function setStatus(text, state = 'ready') {
+        statusText.textContent = text;
+        statusDot.className = `status-dot ${state}`;
+        if (state === 'error') setPlaybackState('error');
+        else if (state === 'warn' && playerCard.classList.contains('is-open')) setPlaybackState('loading');
+      }
+
+      function clearControlsHideTimer() { if (controlsHideTimer) { window.clearTimeout(controlsHideTimer); controlsHideTimer = null; } }
+      function playbackIsRunning() { return video.hidden || !video.paused; }
+      function scheduleControlsHide() {
+        clearControlsHideTimer();
+        if (playbackState !== 'playing' || !playerCard.classList.contains('is-open') || !playbackIsRunning()) return;
+        controlsHideTimer = window.setTimeout(() => {
+          controlsHideTimer = null;
+          if (playbackState === 'playing' && playerCard.classList.contains('is-open') && playbackIsRunning()) playerCard.classList.add('controls-hidden');
+        }, 3000);
+      }
+      function setPlaybackState(nextState) {
+        playbackState = nextState;
+        playerCard.classList.remove('controls-hidden');
+        if (nextState === 'playing') scheduleControlsHide(); else clearControlsHideTimer();
+      }
+      function showPlayerControls() {
+        if (!playerCard.classList.contains('is-open')) return;
+        playerCard.classList.remove('controls-hidden');
+        scheduleControlsHide();
+      }
+
+      function activeFullscreenElement() { return document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement || null; }
+      function requestBestFullscreen(preferVideo) {
+        if (!playerCard.classList.contains('is-open') || activeFullscreenElement()) return false;
+        const videoRequest = video.webkitEnterFullscreen || video.webkitEnterFullScreen;
+        if (preferVideo && !video.hidden && typeof videoRequest === 'function') { try { videoRequest.call(video); return true; } catch (_) {} }
+        const cardRequest = playerCard.requestFullscreen || playerCard.webkitRequestFullscreen || playerCard.msRequestFullscreen;
+        if (typeof cardRequest === 'function') { try { const result = cardRequest.call(playerCard); if (result && typeof result.catch === 'function') result.catch(() => {}); return true; } catch (_) {} }
+        if (!video.hidden && typeof videoRequest === 'function') { try { videoRequest.call(video); return true; } catch (_) {} }
+        return false;
+      }
+      function exitBestFullscreen() {
+        const videoExit = video.webkitExitFullscreen || video.webkitExitFullScreen;
+        if (video.webkitDisplayingFullscreen && typeof videoExit === 'function') { try { videoExit.call(video); return true; } catch (_) {} }
+        if (!activeFullscreenElement()) return false;
+        const exit = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+        if (typeof exit !== 'function') return false;
+        try { const result = exit.call(document); if (result && typeof result.catch === 'function') result.catch(() => {}); return true; } catch (_) { return false; }
+      }
+      function ensureBackGuard() {
+        if (!window.history || typeof window.history.pushState !== 'function') return;
+        try {
+          if (!historyGuardReady) { window.history.replaceState({ ayrTvRoot: true }, '', window.location.href); historyGuardReady = true; }
+          if (!window.history.state || !window.history.state.ayrTvGuard) window.history.pushState({ ayrTvGuard: true }, '', window.location.href);
+        } catch (_) { historyGuardReady = false; }
+      }
+      function addPlayerHistoryEntry() { ensureBackGuard(); playerHistoryPushed = true; }
+      function releasePlayerHistory(fromHistory) { playerHistoryPushed = false; if (fromHistory === true) ensureBackGuard(); }
+
+      function normalise(value) {
+        return String(value || '').toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[\u064B-\u065F]/g, '').trim();
+      }
+
+      function channelById(id) { return channels.find((channel) => channel.id === id) || null; }
+      function isFavorite(id) { return saved.favorites.includes(id); }
+      function initials(name) { return String(name || '').replace(/[^\u0600-\u06FFA-Za-z0-9]/g, '').slice(0, 3).toUpperCase() || 'TV'; }
+
+      function activateLogo(image) {
+        const source = image.getAttribute('data-logo-src');
+        if (source && !image.getAttribute('src')) image.setAttribute('src', source);
+      }
+
+      function queueLogo(image, monogram) {
+        image.addEventListener('load', () => { image.style.visibility = ''; monogram.classList.remove('show'); });
+        image.addEventListener('error', () => { image.style.display = 'none'; monogram.classList.add('show'); });
+        if ('IntersectionObserver' in window) {
+          if (!logoObserver) {
+            logoObserver = new IntersectionObserver((entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) { activateLogo(entry.target); logoObserver.unobserve(entry.target); }
+              });
+            }, { rootMargin: '280px 0px' });
+          }
+          logoObserver.observe(image);
+        } else {
+          activateLogo(image);
+        }
+      }
+
+      function visibleChannels() {
+        const query = normalise(searchInput.value);
+        return channels.filter((channel) => {
+          const inFilter = activeFilter === 'all' || (activeFilter === 'favorites' ? isFavorite(channel.id) : channel.c === activeFilter);
+          const haystack = normalise(`${channel.n} ${channel.k} ${labels[channel.c] || ''}`);
+          return inFilter && (!query || haystack.includes(query));
+        });
+      }
+
+      function renderFilters() {
+        filterRow.replaceChildren();
+        filters.forEach((filter) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = `filter-chip${activeFilter === filter ? ' active' : ''}`;
+          button.textContent = filter === 'favorites' ? `★ ${labels[filter]}` : labels[filter];
+          button.setAttribute('aria-pressed', String(activeFilter === filter));
+          button.addEventListener('click', () => {
+            activeFilter = filter;
+            saved.filter = filter;
+            persist();
+            renderFilters();
+            renderChannels(null, true);
+            updateFavoriteShortcut();
+          });
+          filterRow.append(button);
+        });
+      }
+
+      function createCard(channel) {
+        const card = document.createElement('article');
+        card.className = `channel-card${currentChannel && currentChannel.id === channel.id ? ' is-active' : ''}`;
+        card.tabIndex = 0;
+        card.dataset.channelId = channel.id;
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `تشغيل ${channel.n}`);
+
+        const media = document.createElement('div');
+        media.className = 'card-media';
+        const badge = document.createElement('span');
+        badge.className = 'card-badge';
+        badge.textContent = labels[channel.c] || labels.general;
+        media.append(badge);
+        if (channel.added) {
+          const newBadge = document.createElement('span');
+          newBadge.className = 'card-badge new';
+          newBadge.textContent = 'جديد';
+          media.append(newBadge);
+        }
+        const monogram = document.createElement('span');
+        monogram.className = 'channel-monogram show';
+        monogram.textContent = initials(channel.n);
+        media.append(monogram);
+        if (channel.l) {
+          const image = document.createElement('img');
+          image.setAttribute('data-logo-src', channel.l);
+          image.alt = `شعار ${channel.n}`;
+          image.loading = 'lazy';
+          image.decoding = 'async';
+          image.referrerPolicy = 'no-referrer';
+          image.style.visibility = 'hidden';
+          media.append(image);
+        }
+
+        const favourite = document.createElement('button');
+        favourite.type = 'button';
+        favourite.className = `favorite-button${isFavorite(channel.id) ? ' active' : ''}`;
+        favourite.textContent = isFavorite(channel.id) ? '★' : '☆';
+        favourite.title = isFavorite(channel.id) ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة';
+        favourite.setAttribute('aria-label', favourite.title);
+
+        const title = document.createElement('div');
+        title.className = 'card-name';
+        title.textContent = channel.n;
+        const subtitle = document.createElement('div');
+        title.className = 'card-name';
+        title.textContent = channel.n;
+        const subtitleElem = document.createElement('div');
+        subtitleElem.className = 'card-subtitle';
+        subtitleElem.textContent = channel.k;
+        card.append(media, favourite, title, subtitleElem);
+        return card;
+      }
+
+      function renderChannels(focusId, animate = false) {
+        const available = visibleChannels();
+        if (logoObserver) { logoObserver.disconnect(); logoObserver = null; }
+        grid.replaceChildren();
+        if (!available.length) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-results';
+          empty.innerHTML = '<b>لا توجد قنوات مطابقة</b>غيّر كلمة البحث أو اختر تصنيفاً آخر.';
+          grid.append(empty);
+        } else {
+          const fragment = document.createDocumentFragment();
+          available.forEach((channel) => fragment.append(createCard(channel)));
+          grid.append(fragment);
+          const logoImages = grid.querySelectorAll('img[data-logo-src]');
+          for (let index = 0; index < logoImages.length; index += 1) {
+            queueLogo(logoImages[index], logoImages[index].parentNode.querySelector('.channel-monogram'));
+          }
+        }
+        $('#catalogCount').textContent = `عرض ${available.length} من ${channels.length} قناة`;
+        $('#totalCount').textContent = channels.length;
+        renderedCards = Array.prototype.slice.call(grid.querySelectorAll('.channel-card'));
+        renderedColumns = gridColumnCount(renderedCards);
+        for (let index = 0; index < renderedCards.length; index += 1) renderedCards[index].dataset.gridIndex = String(index);
+        if (animate) {
+          grid.classList.remove('grid-enter');
+          window.requestAnimationFrame(() => grid.classList.add('grid-enter'));
+        }
+        if (focusId) {
+          const focusTarget = grid.querySelector(`[data-channel-id="${focusId}"]`);
+          if (focusTarget) window.setTimeout(() => focusTarget.focus(), 0);
+        }
+      }
+
+      function updateFavoriteShortcut() {
+        const count = saved.favorites.length;
+        favoriteCount.textContent = count;
+        const selected = activeFilter === 'favorites';
+        const selectedLabel = labels[activeFilter] || labels.all;
+        favoritesOnlyButton.textContent = selected ? `★ المفضلة (${count})` : `⌄ ${selectedLabel}`;
+        favoritesOnlyButton.setAttribute('aria-pressed', String(selected));
+      }
+
+      function updateCurrentUI() {
+        if (!currentChannel) {
+          nowTitle.textContent = 'جاهز للمشاهدة';
+          retryButton.disabled = true;
+          favoriteNowButton.disabled = true;
+          favoriteNowButton.textContent = '☆';
+          return;
+        }
+        nowTitle.textContent = currentChannel.n;
+        retryButton.disabled = false;
+        favoriteNowButton.disabled = false;
+        const favorite = isFavorite(currentChannel.id);
+        favoriteNowButton.textContent = favorite ? '★' : '☆';
+        favoriteNowButton.title = favorite ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة';
+        favoriteNowButton.setAttribute('aria-label', favoriteNowButton.title);
+      }
+
+      function toggleFavorite(id) {
+        saved.favorites = isFavorite(id) ? saved.favorites.filter((favorite) => favorite !== id) : saved.favorites.concat([id]);
+        persist();
+        updateFavoriteShortcut();
+        updateCurrentUI();
+        renderChannels(id);
+      }
+
+      function setActiveNav(button) {
+        const buttons = document.querySelectorAll('.tv-nav-button');
+        for (let index = 0; index < buttons.length; index += 1) buttons[index].classList.remove('active');
+        if (button) button.classList.add('active');
+      }
+
+      function focusChannelCard(id) {
+        const target = grid.querySelector(`[data-channel-id="${id || lastFocusedCardId || ''}"]`) || grid.querySelector('.channel-card');
+        if (target) window.setTimeout(() => target.focus(), 0);
+      }
+
+      function updateActiveCard(previousId, nextId) {
+        if (previousId) { const previous = grid.querySelector(`[data-channel-id="${previousId}"]`); if (previous) previous.classList.remove('is-active'); }
+        const next = grid.querySelector(`[data-channel-id="${nextId}"]`);
+        if (next) next.classList.add('is-active');
+      }
+
+      function openPlayer(userInitiated = false) {
+        playerCard.classList.add('is-open');
+        document.body.classList.add('is-player-open');
+        nativeFullscreenPending = Boolean(userInitiated);
+        setPlaybackState('loading');
+        addPlayerHistoryEntry();
+        if (userInitiated) requestBestFullscreen(false);
+        if (closePlayerButton) window.setTimeout(() => closePlayerButton.focus(), 0);
+      }
+
+      function closePlayer(fromHistory = false) {
+        if (!playerCard.classList.contains('is-open')) return false;
+        exitBestFullscreen();
+        stopPlayer();
+        playerCard.classList.remove('is-open');
+        document.body.classList.remove('is-player-open');
+        releasePlayerHistory(fromHistory);
+        setStatus('اختر قناة من القائمة', 'ready');
+        focusChannelCard();
+        return true;
+      }
+
+      function showHome() {
+        catalog.classList.remove('search-open');
+        catalog.classList.remove('filters-open');
+        activeFilter = 'all';
+        saved.filter = activeFilter;
+        persist();
+        renderFilters();
+        renderChannels(null, true);
+        updateFavoriteShortcut();
+        setActiveNav(homeNavButton);
+      }
+
+      function showSearch() {
+        catalog.classList.add('search-open');
+        catalog.classList.remove('filters-open');
+        setActiveNav(searchNavButton);
+        window.setTimeout(() => searchInput.focus(), 0);
+      }
+
+      function showFavorites() {
+        activeFilter = 'favorites';
+        saved.filter = activeFilter;
+        persist();
+        catalog.classList.remove('search-open');
+        catalog.classList.remove('filters-open');
+        renderFilters();
+        renderChannels(null, true);
+        updateFavoriteShortcut();
+        setActiveNav(favoritesNavButton);
+        focusChannelCard();
+      }
+
+      function toggleMore() {
+        catalog.classList.remove('search-open');
+        catalog.classList.toggle('filters-open');
+        setActiveNav(moreNavButton);
+        if (catalog.classList.contains('filters-open')) {
+          const firstFilter = filterRow.querySelector('.filter-chip');
+          if (firstFilter) window.setTimeout(() => firstFilter.focus(), 0);
+        }
+      }
+
+      function clearVideoEvents() {
+        video.onloadedmetadata = null;
+        video.onplaying = null;
+        video.onpause = null;
+        video.onwaiting = null;
+        video.onstalled = null;
+        video.onerror = null;
+      }
+
+      function stopPlayer() {
+        playerLoadToken += 1;
+        mediaRecoveryAttempts = 0;
+        lastMediaRecovery = 0;
+        clearControlsHideTimer();
+        clearTimeout(reconnectTimer);
+        reconnectTimer = null;
+        clearInterval(stallTimer);
+        stallTimer = null;
+        stalledChecks = 0;
+        clearVideoEvents();
+        if (hls) {
+          const previousHls = hls;
+          hls = null;
+          try { previousHls.stopLoad(); } catch (_) {}
+          previousHls.destroy();
+        }
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+        frame.onload = null;
+        frame.src = 'about:blank';
+        video.hidden = true;
+        frame.hidden = true;
+        setPlaybackState('idle');
+      }
+
+      function isHlsUrl(url) { return /\.m3u8(?:$|[?#])/i.test(url); }
+      function hasNativeHls() { return Boolean(video.canPlayType('application/vnd.apple.mpegurl') || video.canPlayType('application/x-mpegURL')); }
+      function isCurrentLoad(channel, loadToken) {
+        return playerLoadToken === loadToken && currentChannel && currentChannel.id === channel.id && playerCard.classList.contains('is-open');
+      }
+
+      function startStallWatch() {
+        clearInterval(stallTimer);
+        lastPlaybackPoint = video.currentTime || 0;
+        stalledChecks = 0;
+        stallTimer = window.setInterval(() => {
+          if (!currentChannel || video.hidden || video.paused || reconnectTimer) return;
+          const currentPoint = video.currentTime || 0;
+          const noProgress = Math.abs(currentPoint - lastPlaybackPoint) < 0.08 && video.readyState < 3;
+          lastPlaybackPoint = currentPoint;
+          stalledChecks = noProgress ? stalledChecks + 1 : 0;
+          if (stalledChecks === 3) {
+            setStatus('جارِ معالجة توقّف مؤقت في البث…', 'warn');
+            if (hls) hls.startLoad(-1);
+            else { video.load(); tryPlay(); }
+          } else if (stalledChecks >= 5) {
+            stalledChecks = 0;
+            scheduleReconnect('البث لم يتقدم لعدة ثوانٍ');
+          }
+        }, 3500);
+      }
+
+      function tryPlay() {
+        const firstAttempt = video.play();
+        if (!firstAttempt || typeof firstAttempt.catch !== 'function') return;
+        firstAttempt.catch(() => {
+          video.muted = true;
+          const mutedAttempt = video.play();
+          if (mutedAttempt && typeof mutedAttempt.then === 'function') {
+            mutedAttempt.then(() => setStatus('بدأ البث مكتوماً — فعّل الصوت من المشغّل', 'ready')).catch(() => setStatus('اضغط زر التشغيل لبدء البث', 'warn'));
+          }
+        });
+      }
+
+      function scheduleReconnect(reason) {
+        if (!currentChannel || !playerCard.classList.contains('is-open') || reconnectTimer) return;
+        if (recoveryAttempt >= 5) {
+          setStatus('تعذّر استعادة البث. جرّب زر التحديث أو قناة أخرى.', 'error');
+          return;
+        }
+        const delay = Math.min(9000, 900 * (2 ** recoveryAttempt));
+        recoveryAttempt += 1;
+        setStatus(`${reason} — إعادة المحاولة خلال ${Math.ceil(delay / 1000)} ث`, 'warn');
+        const expectedId = currentChannel.id;
+        reconnectTimer = window.setTimeout(() => {
+          reconnectTimer = null;
+          if (currentChannel && playerCard.classList.contains('is-open') && currentChannel.id === expectedId) loadCurrent(true);
+        }, delay);
+      }
+
+      function bindNativeEvents(channel, loadToken) {
+        video.onplaying = () => { if (!isCurrentLoad(channel, loadToken)) return; recoveryAttempt = 0; mediaRecoveryAttempts = 0; setPlaybackState('playing'); startStallWatch(); setStatus(video.muted ? 'البث يعمل مكتوماً — فعّل الصوت من المشغّل' : 'البث يعمل الآن', 'ready'); };
+        video.onpause = () => { if (isCurrentLoad(channel, loadToken) && !video.ended) setPlaybackState('paused'); };
+        video.onwaiting = () => { if (isCurrentLoad(channel, loadToken)) { setPlaybackState('loading'); setStatus('جارِ تجهيز البث…', 'warn'); } };
+        video.onstalled = () => { if (isCurrentLoad(channel, loadToken)) { setPlaybackState('loading'); setStatus('جارِ استعادة البث…', 'warn'); } };
+        video.onerror = () => { if (isCurrentLoad(channel, loadToken)) { setPlaybackState('error'); if (!hls) scheduleReconnect('تعذّر تحميل البث'); } };
+      }
+
+      function loadNativeHls(channel, loadToken = playerLoadToken) {
+        if (!isCurrentLoad(channel, loadToken)) return;
+        hls = null;
+        nativeFallbackAttempted = true;
+        setStatus('جارِ التشغيل بمحرك التلفزيون…', 'warn');
+        video.src = channel.u;
+        if (nativeFullscreenPending) { requestBestFullscreen(true); nativeFullscreenPending = false; }
+        video.onloadedmetadata = () => { if (isCurrentLoad(channel, loadToken)) tryPlay(); };
+        video.load();
+      }
+
+      function loadHls(channel, loadToken = playerLoadToken) {
+        const nativeHls = hasNativeHls();
+        if (!isCurrentLoad(channel, loadToken)) return;
+        if (nativeHls && isAppleMobile) { loadNativeHls(channel, loadToken); return; }
+        if (!window.Hls && !nativeHls) {
+          if (engineWaitAttempts < 8) {
+            engineWaitAttempts += 1;
+            setStatus('جارِ تجهيز محرك الفيديو…', 'warn');
+            window.setTimeout(() => { if (isCurrentLoad(channel, loadToken)) loadHls(channel, loadToken); }, 500);
+          } else {
+            setStatus('تعذر تحميل محرك تشغيل البث. تحقق من الإنترنت ثم أعد المحاولة.', 'error');
+          }
+          return;
+        }
+        if (window.Hls && window.Hls.isSupported()) {
+          if (hls) return;
+          const instance = new window.Hls({
+            enableWorker: true,
+            lowLatencyMode: false,
+            backBufferLength: 10,
+            maxBufferLength: lowMemoryDevice ? 18 : 24,
+            maxMaxBufferLength: lowMemoryDevice ? 28 : 36,
+            maxBufferSize: lowMemoryDevice ? 24000000 : 40000000,
+            maxBufferHole: 0.5,
+            manifestLoadingTimeOut: 15000,
+            manifestLoadingMaxRetry: 2,
+            levelLoadingTimeOut: 15000,
+            levelLoadingMaxRetry: 2,
+            fragLoadingTimeOut: 20000,
+            fragLoadingMaxRetry: 2,
+            startFragPrefetch: true,
+            liveSyncDurationCount: 3,
+            liveMaxLatencyDurationCount: 8,
+            maxLiveSyncPlaybackRate: 1.1,
+            abrBandWidthFactor: 0.82,
+            abrBandWidthUpFactor: 0.7,
+            capLevelToPlayerSize: true
+          });
+          hls = instance;
+          instance.on(window.Hls.Events.MEDIA_ATTACHED, () => { if (hls === instance && isCurrentLoad(channel, loadToken)) instance.loadSource(channel.u); });
+          instance.on(window.Hls.Events.MANIFEST_PARSED, () => { if (hls === instance && isCurrentLoad(channel, loadToken)) { setStatus('تم الاتصال — بدء البث…', 'ready'); tryPlay(); } });
+          instance.on(window.Hls.Events.ERROR, (_, data) => {
+            if (hls !== instance || !isCurrentLoad(channel, loadToken) || !data.fatal) return;
+            if (data.type === window.Hls.ErrorTypes.MEDIA_ERROR && mediaRecoveryAttempts < 2 && Date.now() - lastMediaRecovery > 5000) {
+              lastMediaRecovery = Date.now();
+              mediaRecoveryAttempts += 1;
+              setStatus('استعادة تشغيل الصوت والصورة…', 'warn');
+              instance.recoverMediaError();
+              return;
             }
-
-            *::-webkit-scrollbar {
-                width: 8px;
-                height: 8px;
+            if (nativeHls && !nativeFallbackAttempted) {
+              nativeFallbackAttempted = true;
+              instance.destroy();
+              if (hls === instance) hls = null;
+              loadNativeHls(channel, loadToken);
+              return;
             }
-
-            html::-webkit-scrollbar-thumb, html *::-webkit-scrollbar-thumb {
-                border-radius: 4px;
-                background-color: rgba(255,255,255,0.2);
+            
+            let errorMsg = 'حدث خطأ في المشغّل';
+            if (data.type === window.Hls.ErrorTypes.NETWORK_ERROR) {
+              if (data.details === window.Hls.ErrorDetails.MANIFEST_LOAD_ERROR) {
+                errorMsg = 'تم حظر البث من المصدر (جرب تشغيل الملف من جهازك مباشرة)';
+              } else {
+                errorMsg = 'انقطع اتصال المصدر، تحقق من الإنترنت';
+              }
             }
+            scheduleReconnect(errorMsg);
+          });
+          instance.attachMedia(video);
+        } else if (nativeHls) {
+          loadNativeHls(channel, loadToken);
+        } else {
+          setStatus('هذا المتصفح لا يدعم تشغيل HLS. جرّب متصفحاً أحدث.', 'error');
+        }
+      }
 
-            html::-webkit-scrollbar-track, html *::-webkit-scrollbar-track {
-                background-color: rgba(0,0,0,0.3);
-            }
+      function loadCurrent(isRecovery = false) {
+        if (!currentChannel) return;
+        const channel = currentChannel;
+        stopPlayer();
+        const loadToken = playerLoadToken;
+        emptyPlayer.hidden = true;
+        nativeFallbackAttempted = false;
+        engineWaitAttempts = 0;
+        if (!isRecovery) recoveryAttempt = 0;
+        setStatus(isRecovery ? 'جارِ استعادة البث…' : 'جارِ الاتصال بالبث…', 'warn');
+        if (isHlsUrl(channel.u)) {
+          video.hidden = false;
+          bindNativeEvents(channel, loadToken);
+          loadHls(channel, loadToken);
+        } else {
+          frame.hidden = false;
+          frame.src = channel.u;
+          frame.onload = () => { if (!isCurrentLoad(channel, loadToken)) return; setPlaybackState('playing'); setStatus('تم فتح صفحة القناة', 'ready'); }
+        }
+      }
 
-            body {
-                transition: all 0.3s;
-                background: #0f0f12;
-                color: #e0e0e0 !important;
-            }
+      function selectChannel(id, userInitiated = false) {
+        const selected = channelById(id);
+        if (!selected) return;
+        const wasOpen = playerCard.classList.contains('is-open');
+        const previousId = currentChannel ? currentChannel.id : null;
+        const changed = previousId !== selected.id;
+        lastFocusedCardId = id;
+        currentChannel = selected;
+        video.muted = false;
+        saved.lastChannel = selected.id;
+        persist();
+        updateCurrentUI();
+        updateActiveCard(previousId, selected.id);
+        openPlayer(userInitiated);
+        if (changed || !wasOpen) loadCurrent(false);
+        else { showPlayerControls(); if (!video.hidden && video.paused) tryPlay(); }
+      }
 
-            header#sp-header {
-                display: none !important;
-            }
+      function cardFromNode(node) {
+        let current = node;
+        while (current && current !== grid) {
+          if (current.classList && current.classList.contains('channel-card')) return current;
+          current = current.parentNode;
+        }
+        return null;
+      }
 
-            .container {
-                width: 98%;
-                max-width: 1200px;
-                margin: 0 auto;
-                padding: 10px 5px;
-            }
+      function gridColumnCount(cards) {
+        if (!cards.length) return 1;
+        const top = cards[0].getBoundingClientRect().top;
+        let count = 0;
+        for (let index = 0; index < cards.length; index += 1) {
+          if (Math.abs(cards[index].getBoundingClientRect().top - top) < 6) count += 1;
+          else break;
+        }
+        return Math.max(1, count);
+      }
 
-            /* Player Area - Smart TV Optimized */
-            #playerarea {
-                position: relative;
-                margin-bottom: 15px;
-                z-index: 100;
-                overflow: hidden;
-                aspect-ratio: 16 / 9;
-                width: 100%;
-                background: #000;
-                border-radius: 14px;
-                border: 2px solid #28282e;
-                box-shadow: 0 10px 30px rgba(0,0,0,0.8);
-            }
+      function moveGridFocus(event) {
+        if (playerCard.classList.contains('is-open') || document.activeElement === searchInput) return false;
+        const key = event.key || '';
+        const code = event.keyCode || event.which || 0;
+        const card = cardFromNode(document.activeElement);
+        if (!card || !((key === 'ArrowLeft') || (key === 'ArrowRight') || (key === 'ArrowUp') || (key === 'ArrowDown') || code === 37 || code === 38 || code === 39 || code === 40)) return false;
+        const now = Date.now();
+        if (event.repeat && now - lastRemoteMoveAt < 65) { event.preventDefault(); return true; }
+        lastRemoteMoveAt = now;
+        const index = Number(card.dataset.gridIndex);
+        if (!isFinite(index) || index < 0 || !renderedCards.length) return false;
+        const columns = Math.max(1, renderedColumns);
+        let nextIndex = index;
+        if (key === 'ArrowRight' || code === 39) nextIndex = index - 1;
+        if (key === 'ArrowLeft' || code === 37) nextIndex = index + 1;
+        if (key === 'ArrowUp' || code === 38) nextIndex = index - columns;
+        if (key === 'ArrowDown' || code === 40) nextIndex = index + columns;
+        if (nextIndex >= 0 && nextIndex < renderedCards.length) {
+          event.preventDefault();
+          renderedCards[nextIndex].focus();
+          lastFocusedCardId = renderedCards[nextIndex].dataset.channelId;
+          return true;
+        }
+        return false;
+      }
 
-            .ch { position: absolute; z-index: 1; width: 100%; height: 100%; }
-            .ch iframe, .ch video { width: 100%; height: 100%; border: 0; border-radius: 12px; object-fit: contain; background: #000; }
+      function isBackEvent(event) {
+        const key = event.key || event.keyName || '';
+        const code = event.keyCode || event.which || 0;
+        const target = event.target;
+        const editing = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
+        if (editing && (key === 'Backspace' || code === 8)) return false;
+        return key === 'Back' || key === 'BrowserBack' || key === 'XF86Back' || key === 'Escape' || key === 'GoBack' || code === 4 || code === 8 || code === 166 || code === 461 || code === 10009;
+      }
 
-            .amp-wp-title {
-                font-weight: bold;
-                font-size: 20px;
-                line-height: 1.5em;
-                color: #ffffff;
-            }
+      function togglePlayback() {
+        if (video.hidden) return;
+        if (video.paused) tryPlay();
+        else video.pause();
+      }
 
-            .amp-content {
-                font-size: 13px;
-                text-align: justify;
-                color: #ededed;
-                margin: 8px 0;
-                background: rgba(255, 255, 255, 0.03);
-                padding: 12px 15px;
-                border-radius: 10px;
-                line-height: 1.7;
-                border: 1px solid #26262e;
-            }
+      function switchAdjacentChannel(direction) {
+        if (!currentChannel || !channels.length) return;
+        let index = channels.findIndex((channel) => channel.id === currentChannel.id);
+        if (index < 0) index = 0;
+        const nextIndex = (index + direction + channels.length) % channels.length;
+        selectChannel(channels[nextIndex].id, false);
+      }
 
-            /* Language Switcher Bar */
-            .lang-bar {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                background: #18181c;
-                padding: 12px 18px;
-                border-radius: 12px;
-                margin: 15px 0 12px 0;
-                border: 1px solid #282830;
-                flex-wrap: wrap;
-                gap: 10px;
-            }
+      function movePlayerControlFocus(event) {
+        const key = event.key || '';
+        const code = event.keyCode || event.which || 0;
+        if (!((key === 'ArrowLeft') || (key === 'ArrowRight') || (key === 'ArrowUp') || (key === 'ArrowDown') || code === 37 || code === 38 || code === 39 || code === 40)) return false;
+        const controls = playerCard.querySelectorAll('.player-actions button:not([disabled])');
+        if (!controls.length) return false;
+        let index = -1;
+        for (let cursor = 0; cursor < controls.length; cursor += 1) { if (controls[cursor] === document.activeElement) { index = cursor; break; } }
+        if (index < 0) index = 0;
+        else if (key === 'ArrowLeft' || key === 'ArrowDown' || code === 37 || code === 40) index = Math.min(controls.length - 1, index + 1);
+        else index = Math.max(0, index - 1);
+        event.preventDefault();
+        controls[index].focus();
+        return true;
+      }
 
-            .lang-title {
-                font-size: 14px;
-                font-weight: bold;
-                color: #ffffff;
-            }
+      function handleRemoteKey(event) {
+        const playerOpen = playerCard.classList.contains('is-open');
+        if (playerOpen) showPlayerControls();
+        if (isBackEvent(event)) {
+          event.preventDefault();
+          if (closePlayer()) return;
+          if (catalog.classList.contains('search-open') || catalog.classList.contains('filters-open')) { showHome(); focusChannelCard(); return; }
+          focusChannelCard();
+          return;
+        }
+        const key = event.key || '';
+        const code = event.keyCode || event.which || 0;
+        if (playerOpen && (key === 'ChannelUp' || key === 'PageUp' || code === 427)) { event.preventDefault(); switchAdjacentChannel(-1); return; }
+        if (playerOpen && (key === 'ChannelDown' || key === 'PageDown' || code === 428)) { event.preventDefault(); switchAdjacentChannel(1); return; }
+        if (playerOpen && (key === 'MediaPlayPause' || key === 'MediaPlay' || key === 'MediaPause' || code === 179 || code === 415)) {
+          event.preventDefault();
+          togglePlayback();
+          return;
+        }
+        if (playerOpen && movePlayerControlFocus(event)) return;
+        if (!playerOpen) moveGridFocus(event);
+      }
 
-            .lang-buttons {
-                display: flex;
-                gap: 8px;
-            }
+      themeButton.addEventListener('click', () => {
+        saved.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        persist();
+        setupTheme();
+      });
+      favoritesOnlyButton.addEventListener('click', () => {
+        if (activeFilter === 'favorites') showHome();
+        else showFavorites();
+      });
+      closePlayerButton.addEventListener('click', () => closePlayer(false));
+      homeNavButton.addEventListener('click', () => { closePlayer(); showHome(); focusChannelCard(); });
+      searchNavButton.addEventListener('click', () => { closePlayer(); showSearch(); });
+      favoritesNavButton.addEventListener('click', () => { closePlayer(); showFavorites(); });
+      moreNavButton.addEventListener('click', () => { closePlayer(); toggleMore(); });
+      favoriteNowButton.addEventListener('click', () => { if (currentChannel) toggleFavorite(currentChannel.id); });
+      retryButton.addEventListener('click', () => { if (currentChannel) { recoveryAttempt = 0; loadCurrent(false); } });
+      searchInput.addEventListener('input', () => {
+        if (searchRenderFrame) window.cancelAnimationFrame(searchRenderFrame);
+        searchRenderFrame = window.requestAnimationFrame(() => { searchRenderFrame = null; renderChannels(); });
+      });
+      grid.addEventListener('click', (event) => {
+        const card = cardFromNode(event.target);
+        if (!card) return;
+        const favoriteTarget = event.target.closest ? event.target.closest('.favorite-button') : null;
+        if (favoriteTarget) { event.preventDefault(); toggleFavorite(card.dataset.channelId); return; }
+        selectChannel(card.dataset.channelId, true);
+      });
+      grid.addEventListener('keydown', (event) => {
+        const card = cardFromNode(event.target);
+        if (!card || (event.target.closest && event.target.closest('.favorite-button'))) return;
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); selectChannel(card.dataset.channelId, true); }
+      });
+      grid.addEventListener('focusin', (event) => { const card = cardFromNode(event.target); if (card) lastFocusedCardId = card.dataset.channelId; });
+      grid.addEventListener('animationend', () => grid.classList.remove('grid-enter'));
+      playerCard.addEventListener('pointerdown', showPlayerControls);
+      playerCard.addEventListener('pointermove', showPlayerControls);
+      playerCard.addEventListener('mousedown', showPlayerControls);
+      playerCard.addEventListener('touchstart', showPlayerControls, false);
+      playerCard.addEventListener('focusin', showPlayerControls);
+      document.addEventListener('keydown', handleRemoteKey);
+      document.addEventListener('tizenhwkey', handleRemoteKey);
+      document.addEventListener('fullscreenchange', showPlayerControls);
+      document.addEventListener('webkitfullscreenchange', showPlayerControls);
+      window.addEventListener('popstate', () => {
+        const wasOpen = playerCard.classList.contains('is-open');
+        if (wasOpen) closePlayer(true);
+        playerHistoryPushed = false;
+        ensureBackGuard();
+      });
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(() => { renderedColumns = gridColumnCount(renderedCards); }, 100);
+      });
+      window.addEventListener('offline', () => { if (currentChannel) setStatus('لا يوجد اتصال بالإنترنت', 'error'); });
+      window.addEventListener('online', () => { if (currentChannel && playerCard.classList.contains('is-open')) { recoveryAttempt = 0; scheduleReconnect('عاد الاتصال بالإنترنت'); } });
 
-            .lang-btn {
-                background: #26262e;
-                color: #ccc;
-                border: 1px solid #3a3a46;
-                padding: 6px 14px;
-                border-radius: 8px;
-                cursor: pointer;
-                font-size: 13px;
-                font-weight: bold;
-                transition: all 0.2s ease;
-            }
+      function setupTheme() {
+        const preferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        const theme = saved.theme === 'system' ? preferred : (saved.theme || preferred);
+        document.documentElement.dataset.theme = theme;
+        themeButton.textContent = theme === 'dark' ? '☼' : '◐';
+      }
 
-            .lang-btn.active, .lang-btn:hover, .lang-btn:focus {
-                background: #e50914;
-                color: #fff;
-                border-color: #e50914;
-                box-shadow: 0 0 10px rgba(229, 9, 20, 0.5);
-            }
-
-            /* Grid Layout for Smart TV and Mobile */
-            .channels-grid-container {
-                margin-top: 12px;
-            }
-
-            .grid-header-title {
-                font-size: 17px;
-                font-weight: bold;
-                color: #fff;
-                margin-bottom: 14px;
-                padding-right: 8px;
-                border-right: 4px solid #e50914;
-            }
-
-            .channels-grid {
-                display: grid;
-                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-                gap: 14px;
-            }
-
-            /* Channel Card Styling - Smart TV Focused */
-            .channel-card {
-                background: #18181d;
-                border: 2px solid #282830;
-                border-radius: 14px;
-                padding: 14px 10px;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                text-align: center;
-                cursor: pointer;
-                transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-                position: relative;
-                overflow: hidden;
-                outline: none;
-            }
-
-            .channel-card:hover,
-            .channel-card:focus,
-            .channel-card:focus-visible {
-                background: #24242e;
-                border-color: #e50914;
-                transform: translateY(-4px) scale(1.03);
-                box-shadow: 0 8px 25px rgba(229, 9, 20, 0.5);
-                z-index: 10;
-            }
-
-            /* BIG & CLEAR LOGO DISPLAY */
-            .channel-card .card-logo {
-                width: 90px;
-                height: 90px;
-                margin-bottom: 10px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                border-radius: 12px;
-                background: #0a0a0d;
-                padding: 8px;
-                box-shadow: inset 0 0 10px rgba(0,0,0,0.8), 0 2px 8px rgba(0,0,0,0.4);
-                border: 1px solid #32323e;
-            }
-
-            .channel-card .card-logo img {
-                width: 100%;
-                height: 100%;
-                object-fit: contain;
-                filter: drop-shadow(0px 2px 5px rgba(0,0,0,0.7));
-            }
-
-            .channel-card .card-title {
-                font-size: 12px;
-                font-weight: bold;
-                color: #ffffff;
-                line-height: 1.35;
-                white-space: normal;
-                word-break: break-word;
-                max-width: 100%;
-                display: -webkit-box;
-                -webkit-line-clamp: 2;
-                -webkit-box-orient: vertical;
-                overflow: hidden;
-            }
-
-            footer {
-                padding: 20px 0;
-                text-align: center;
-                border-top: 1px solid #282830;
-                margin-top: 35px;
-                font-size: 13px;
-                color: #888;
-            }
-
-            @media screen and (max-width: 600px) {
-                .channels-grid {
-                    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-                    gap: 10px;
-                }
-                .channel-card {
-                    padding: 10px 6px;
-                }
-                .channel-card .card-logo {
-                    width: 70px;
-                    height: 70px;
-                    border-radius: 10px;
-                    padding: 6px;
-                }
-                .channel-card .card-title {
-                    font-size: 11px;
-                }
-            }
-        </style>
-    </head>
-    <body class='rtl item item-view'>
-
-        <header id='sp-header'></header>
-
-        <div class='container' id='b-main'>
-            <div class='main-amm'>
-                <div class='llt5tet'>
-                    <div class='main section' id='main-amp'>
-                        <div class='widget Blog' data-version='1' id='Blog1'>
-                            <div class='blog-posts hfeed'>
-                                <div class='post-outer'>
-                                    <article class='post-amp post hentry h-entry'>
-                                        
-                                        <!-- Player Area -->
-                                        <div id='playerarea'>
-                                            <div class='ch' id='playerContainer'>
-                                                <iframe allowfullscreen="true" 
-                                                        allow="encrypted-media" 
-                                                        sandbox="allow-scripts allow-same-origin allow-forms allow-presentation" 
-                                                        frameborder="0" 
-                                                        height="100%" 
-                                                        id="iframe" 
-                                                        scrolling="no" 
-                                                        src="https://tv.qanwatlive.com/2025/03/blog-post.html" 
-                                                        width="100%">
-                                                </iframe>
-                                            </div>
-                                        </div>
-
-                                        <div class='Awlsora' style="width: 100%; padding: 12px 15px 5px;">
-                                            <div class='amp-title'>
-                                                <h1 class='amp-wp-title entry-title p-name' id='channelTitleHeading'>قناة كرتون نتورك بالعربية CN Arabic بث مباشر</h1>
-                                            </div>
-                                        </div>
-
-                                        <div id='in-e7tagt' style="width: 100%;">
-                                            <div class='amp-content entry-content entry-summary' id='adsCenter'>
-                                                <h2 style="text-align: right; font-weight: bold; margin-bottom: 8px; font-size:15px;" id="aboutTitleText">نبذة عن القناة / دەربارەی کەناڵەکە</h2>
-                                                <div id='channelDescriptionText'>
-                                                    اختر أي قناة من القائمة لمشاهدة البث المباشر فوراً وبأعلى جودة بدون تقطيع، متوافق تماماً مع التلفزيون الذكي والشاشات.
-                                                    <br>
-                                                    هەر کەناڵێک لە لیستەکە هەڵبژێرە بۆ بینینی پەخشی ڕاستەوخۆ بە بەرزترین کوالێتی و بێ بڕانەوە.
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <!-- Language Selector Bar -->
-                                        <div class="lang-bar">
-                                            <div class="lang-title" id="langBarTitle">اختر اللغة / زمانی بژێرە:</div>
-                                            <div class="lang-buttons">
-                                                <button class="lang-btn active" tabindex="0" onclick="setLanguage('both')">كلا اللغتين / هەردوو زمان</button>
-                                                <button class="lang-btn" tabindex="0" onclick="setLanguage('ar')">العربية</button>
-                                                <button class="lang-btn" tabindex="0" onclick="setLanguage('ku')">کوردی (سۆرانی)</button>
-                                            </div>
-                                        </div>
-
-                                        <!-- Channels Grid -->
-                                        <div class="channels-grid-container" style="padding: 10px 5px 20px;">
-                                            <div class="grid-header-title" id="gridTitleText">جميع القنوات (39 قناة) / هەموو کەناڵەکان (39 کەناڵ)</div>
-                                            <div class="channels-grid" id="channelsGrid">
-    <div class="channel-card" tabindex="0" role="button" aria-label="قناة كرتون نتورك بالعربية" data-ar="قناة كرتون نتورك بالعربية" data-ku="کەناڵی کارتۆن نیتۆرک بە عەرەبی" onclick="switchChannel('قناة كرتون نتورك بالعربية | کەناڵی کارتۆن نیتۆرک بە عەرەبی', 'https://tv.qanwatlive.com/2025/03/blog-post.html')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة كرتون نتورك بالعربية | کەناڵی کارتۆن نیتۆرک بە عەرەبی', 'https://tv.qanwatlive.com/2025/03/blog-post.html')">
-        <div class="card-logo">
-            <img alt="قناة كرتون نتورك بالعربية" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjyyk3grMJjsDfbVuD_hMkytMWxajGiDyggOn5VWVwjmaZsQLpg_9hRGnOyrt0Uvy_CyIFYsZPlUD8M_LqxYhRIRAnKjLQXttyiWeWLLI0A6EeQfuV-iUauwQhFYbRngPIcLw7RtFJIE8BvVvEnm7h0vAGh5SkN8QWaQBWhsmfAqSrzHcOQ6xVUyh1w9bck/s320-rw/cnarabic.jpg" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">قناة كرتون نتورك بالعربية</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی کارتۆن نیتۆرک بە عەرەبی</div>
-        <div class="card-title text-both" style="display:none;">قناة كرتون نتورك بالعربية<br><span style="color:#e50914; font-size:10px;">کەناڵی کارتۆن نیتۆرک بە عەرەبی</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="قناة الموصلية Al Mowselya" data-ar="قناة الموصلية Al Mowselya" data-ku="کەناڵی مەوسڵییە" onclick="switchChannel('قناة الموصلية Al Mowselya | کەناڵی مەوسڵییە', 'https://live.kwikmotion.com/alaraby1live/alaraby_abr/alaraby1publish/alaraby1_360p/chunks.m3u8')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة الموصلية Al Mowselya | کەناڵی مەوسڵییە', 'https://live.kwikmotion.com/alaraby1live/alaraby_abr/alaraby1publish/alaraby1_360p/chunks.m3u8')">
-        <div class="card-logo">
-            <img alt="قناة الموصلية Al Mowselya" src="https://tvnoov.com/images/iraq/almowselya_tv.jpg" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">قناة الموصلية Al Mowselya</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی مەوسڵییە</div>
-        <div class="card-title text-both" style="display:none;">قناة الموصلية Al Mowselya<br><span style="color:#e50914; font-size:10px;">کەناڵی مەوسڵییە</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="قناة رووداو Rudaw TV" data-ar="قناة رووداو Rudaw TV" data-ku="کەناڵی ڕووداو" onclick="switchChannel('قناة رووداو Rudaw TV | کەناڵی ڕووداو', 'https://live.rudaw.net/hls/rudaw-tv/master.m3u8')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة رووداو Rudaw TV | کەناڵی ڕووداو', 'https://live.rudaw.net/hls/rudaw-tv/master.m3u8')">
-        <div class="card-logo">
-            <img alt="قناة رووداو Rudaw TV" src="https://rudaw.net/_next/static/media/rudaw_logo_white.7b074ac3.svg" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">قناة رووداو Rudaw TV</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی ڕووداو</div>
-        <div class="card-title text-both" style="display:none;">قناة رووداو Rudaw TV<br><span style="color:#e50914; font-size:10px;">کەناڵی ڕووداو</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="قناة إن آر تي NRT TV" data-ar="قناة إن آر تي NRT TV" data-ku="کەناڵی ئێن ئاڕ تی" onclick="switchChannel('قناة إن آر تي NRT TV | کەناڵی ئێن ئاڕ تی', 'https://live20.bozztv.com/giatv/giatv-nrt/nrt/chunks.m3u8')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة إن آر تي NRT TV | کەناڵی ئێن ئاڕ تی', 'https://live20.bozztv.com/giatv/giatv-nrt/nrt/chunks.m3u8')">
-        <div class="card-logo">
-            <img alt="قناة إن آر تي NRT TV" src="https://images.ntviraq.com/wene/logo.png" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">قناة إن آر تي NRT TV</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی ئێن ئاڕ تی</div>
-        <div class="card-title text-both" style="display:none;">قناة إن آر تي NRT TV<br><span style="color:#e50914; font-size:10px;">کەناڵی ئێن ئاڕ تی</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="قناة الجزيرة Al Jazeera" data-ar="قناة الجزيرة Al Jazeera" data-ku="کەناڵی جەزیرە" onclick="switchChannel('قناة الجزيرة Al Jazeera | کەناڵی جەزیرە', 'https://live-hls-web-aja.getaj.net/AJA/02.m3u8')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة الجزيرة Al Jazeera | کەناڵی جەزیرە', 'https://live-hls-web-aja.getaj.net/AJA/02.m3u8')">
-        <div class="card-logo">
-            <img alt="قناة الجزيرة Al Jazeera" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkW__-L6Gz_xXGrYg35XByUrTcPA8Hiwob_z7P4iB3GA&s=10" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">قناة الجزيرة Al Jazeera</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی جەزیرە</div>
-        <div class="card-title text-both" style="display:none;">قناة الجزيرة Al Jazeera<br><span style="color:#e50914; font-size:10px;">کەناڵی جەزیرە</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="قناة الحدث Al Hadath" data-ar="قناة الحدث Al Hadath" data-ku="کەناڵی حەدەس" onclick="switchChannel('قناة الحدث Al Hadath | کەناڵی حەدەس', 'https://live.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة الحدث Al Hadath | کەناڵی حەدەس', 'https://live.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8')">
-        <div class="card-logo">
-            <img alt="قناة الحدث Al Hadath" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQL9ghpxFe2DqzjC9K6OYAU6xi1uw5C7Wrp2L357HOl1g&s=10" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">قناة الحدث Al Hadath</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی حەدەس</div>
-        <div class="card-title text-both" style="display:none;">قناة الحدث Al Hadath<br><span style="color:#e50914; font-size:10px;">کەناڵی حەدەس</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="تلفزيون تشانل 8 Channel 8" data-ar="تلفزيون تشانل 8 Channel 8" data-ku="کەناڵی چانێڵ ٨" onclick="switchChannel('تلفزيون تشانل 8 Channel 8 | کەناڵی چانێڵ ٨', 'https://live.channel8.com/Channel8-Kurdish/index.fmp4.m3u8')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('تلفزيون تشانل 8 Channel 8 | کەناڵی چانێڵ ٨', 'https://live.channel8.com/Channel8-Kurdish/index.fmp4.m3u8')">
-        <div class="card-logo">
-            <img alt="تلفزيون تشانل 8 Channel 8" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsi3AjZcKTGTJMGqb91z7YZO0--BLn_AI2ro2sca6FMg&s=10" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">تلفزيون تشانل 8 Channel 8</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی چانێڵ ٨</div>
-        <div class="card-title text-both" style="display:none;">تلفزيون تشانل 8 Channel 8<br><span style="color:#e50914; font-size:10px;">کەناڵی چانێڵ ٨</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="زاغروس تي في Zagros TV" data-ar="زاغروس تي في Zagros TV" data-ku="کەناڵی زاگرۆس" onclick="switchChannel('زاغروس تي في Zagros TV | کەناڵی زاگرۆس', 'https://5a3ed7a72ed4b.streamlock.net/zagrostv/SMIL:myStream.smil/playlist.m3u8')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('زاغروس تي في Zagros TV | کەناڵی زاگرۆس', 'https://5a3ed7a72ed4b.streamlock.net/zagrostv/SMIL:myStream.smil/playlist.m3u8')">
-        <div class="card-logo">
-            <img alt="زاغروس تي في Zagros TV" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ377ExrgNtJGEQVVqRzVk6s29d_JfRQxUq3MIPlnHliw&s=10" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">زاغروس تي في Zagros TV</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی زاگرۆس</div>
-        <div class="card-title text-both" style="display:none;">زاغروس تي في Zagros TV<br><span style="color:#e50914; font-size:10px;">کەناڵی زاگرۆس</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="كوردسات Kurdsat" data-ar="كوردسات Kurdsat" data-ku="کەناڵی کوردسات" onclick="switchChannel('كوردسات Kurdsat | کەناڵی کوردسات', 'https://hlspackager.akamaized.net/live/DB/KURDSAT_HD/HLS/KURDSAT_HD-mp4a_128000_eng=20000.m3u8')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('كوردسات Kurdsat | کەناڵی کوردسات', 'https://hlspackager.akamaized.net/live/DB/KURDSAT_HD/HLS/KURDSAT_HD-mp4a_128000_eng=20000.m3u8')">
-        <div class="card-logo">
-            <img alt="كوردسات Kurdsat" src="https://www.kurdsat.tv/_next/image?url=https%3A%2F%2Fportal.kurdsat.tv%2Fuploads%2Flogo_c20f3dd435.png&w=96&q=75" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">كوردسات Kurdsat</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی کوردسات</div>
-        <div class="card-title text-both" style="display:none;">كوردسات Kurdsat<br><span style="color:#e50914; font-size:10px;">کەناڵی کوردسات</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="گەلي كوردستان Gali Kurdistan" data-ar="گەلي كوردستان Gali Kurdistan" data-ku="گەلی کوردستان" onclick="switchChannel('گەلي كوردستان Gali Kurdistan | گەلی کوردستان', 'https://live.host247.net/gk/gksat/playlist.m3u8')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('گەلي كوردستان Gali Kurdistan | گەلی کوردستان', 'https://live.host247.net/gk/gksat/playlist.m3u8')">
-        <div class="card-logo">
-            <img alt="گەلي كوردستان Gali Kurdistan" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8JClNUJHVPpZO3Yy1tyrMopoy-A9tRtH5XWvCvNUKPA&s=10" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">گەلي كوردستان Gali Kurdistan</div>
-        <div class="card-title text-ku" style="display:none;">گەلی کوردستان</div>
-        <div class="card-title text-both" style="display:none;">گەلي كوردستان Gali Kurdistan<br><span style="color:#e50914; font-size:10px;">گەلی کوردستان</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="تلفزيون كركوك Kirkuk TV" data-ar="تلفزيون كركوك Kirkuk TV" data-ku="کەناڵی کەرکووک" onclick="switchChannel('تلفزيون كركوك Kirkuk TV | کەناڵی کەرکووک', 'https://live.kirkuklive.live/hls/stream/index.m3u8')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('تلفزيون كركوك Kirkuk TV | کەناڵی کەرکووک', 'https://live.kirkuklive.live/hls/stream/index.m3u8')">
-        <div class="card-logo">
-            <img alt="تلفزيون كركوك Kirkuk TV" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSezjBsxH5H_hbDvQQmNtQIAHGZMyCuKd_mqw0XZJPQWw&s=10" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">تلفزيون كركوك Kirkuk TV</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی کەرکووک</div>
-        <div class="card-title text-both" style="display:none;">تلفزيون كركوك Kirkuk TV<br><span style="color:#e50914; font-size:10px;">کەناڵی کەرکووک</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="قناة وار Waar TV" data-ar="قناة وار Waar TV" data-ku="کەناڵی وار" onclick="switchChannel('قناة وار Waar TV | کەناڵی وار', 'https://live.kwikmotion.com/waarmedialive/waarmedia.smil/waarmediapublish/waarmedia_source/chunks.m3u8')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة وار Waar TV | کەناڵی وار', 'https://live.kwikmotion.com/waarmedialive/waarmedia.smil/waarmediapublish/waarmedia_source/chunks.m3u8')">
-        <div class="card-logo">
-            <img alt="قناة وار Waar TV" src="https://www.waarmedia.com/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FWAAR.6bd1fcbb.png&w=128&q=75" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">قناة وار Waar TV</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی وار</div>
-        <div class="card-title text-both" style="display:none;">قناة وار Waar TV<br><span style="color:#e50914; font-size:10px;">کەناڵی وار</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="قناة روسيا اليوم RT Arabic" data-ar="قناة روسيا اليوم RT Arabic" data-ku="کەناڵی ڕووسیا ئەلیۆم" onclick="switchChannel('قناة روسيا اليوم RT Arabic | کەناڵی ڕووسیا ئەلیۆم', 'https://rt-arb.rttv.com/dvr/rtarab/playlist.m3u8')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة روسيا اليوم RT Arabic | کەناڵی ڕووسیا ئەلیۆم', 'https://rt-arb.rttv.com/dvr/rtarab/playlist.m3u8')">
-        <div class="card-logo">
-            <img alt="قناة روسيا اليوم RT Arabic" src="https://ar.russiatoday.com/static/projects/assets/img/logo-main.svg" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">قناة روسيا اليوم RT Arabic</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی ڕووسیا ئەلیۆم</div>
-        <div class="card-title text-both" style="display:none;">قناة روسيا اليوم RT Arabic<br><span style="color:#e50914; font-size:10px;">کەناڵی ڕووسیا ئەلیۆم</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="سكاي نيوز عربية Sky News" data-ar="سكاي نيوز عربية Sky News" data-ku="سکای نیوز عەرەبی" onclick="switchChannel('سكاي نيوز عربية Sky News | سکای نیوز عەرەبی', 'https://live-stream.skynewsarabia.com/c-horizontal-channel/horizontal-stream/index__6.m3u8')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('سكاي نيوز عربية Sky News | سکای نیوز عەرەبی', 'https://live-stream.skynewsarabia.com/c-horizontal-channel/horizontal-stream/index__6.m3u8')">
-        <div class="card-logo">
-            <img alt="سكاي نيوز عربية Sky News" src="https://www.skynewsarabia.com/asset/1643203811/18.2.1/assets/img/sna_logo/header_logo_color.svg" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">سكاي نيوز عربية Sky News</div>
-        <div class="card-title text-ku" style="display:none;">سکای نیوز عەرەبی</div>
-        <div class="card-title text-both" style="display:none;">سكاي نيوز عربية Sky News<br><span style="color:#e50914; font-size:10px;">سکای نیوز عەرەبی</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="قناة العربية Al Arabiya" data-ar="قناة العربية Al Arabiya" data-ku="کەناڵی عەرەبییە" onclick="switchChannel('قناة العربية Al Arabiya | کەناڵی عەرەبییە', 'https://live.alarabiya.net/alarabiapublish/alarabiya.smil/alarabiapublish/alarabiya_720p/chunks.m3u8')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة العربية Al Arabiya | کەناڵی عەرەبییە', 'https://live.alarabiya.net/alarabiapublish/alarabiya.smil/alarabiapublish/alarabiya_720p/chunks.m3u8')">
-        <div class="card-logo">
-            <img alt="قناة العربية Al Arabiya" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR80yRepTz6mfr_2o-lZzHk0o_iKriPD71wqR35mWiLQQ&s=10" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">قناة العربية Al Arabiya</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی عەرەبییە</div>
-        <div class="card-title text-both" style="display:none;">قناة العربية Al Arabiya<br><span style="color:#e50914; font-size:10px;">کەناڵی عەرەبییە</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="قناة آفا AVA TV" data-ar="قناة آفا AVA TV" data-ku="کەناڵی ئاڤا" onclick="switchChannel('قناة آفا AVA TV | کەناڵی ئاڤا', 'https://ava4.store/upload/ava.m3u8')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة آفا AVA TV | کەناڵی ئاڤا', 'https://ava4.store/upload/ava.m3u8')">
-        <div class="card-logo">
-            <img alt="قناة آفا AVA TV" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTL-8LFEjNYjY-O81ArwXpV8Y-pZoWjSELMlLxDJX95MA&s=10" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">قناة آفا AVA TV</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی ئاڤا</div>
-        <div class="card-title text-both" style="display:none;">قناة آفا AVA TV<br><span style="color:#e50914; font-size:10px;">کەناڵی ئاڤا</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="قناة كوردماكس Kurdmax TV" data-ar="قناة كوردماكس Kurdmax TV" data-ku="کەناڵی کوردماکس" onclick="switchChannel('قناة كوردماكس Kurdmax TV | کەناڵی کوردماکس', 'https://live5.karwan.tv:444/kurdmax-tv-so/tracks-v1a1/mono.m3u8?token=9d847130325a8f92d717a812b7ff62175d9250c2-8c9dff6e08c4171f4c46aef704c8d0a7-1783200562-1783092562')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة كوردماكس Kurdmax TV | کەناڵی کوردماکس', 'https://live5.karwan.tv:444/kurdmax-tv-so/tracks-v1a1/mono.m3u8?token=9d847130325a8f92d717a812b7ff62175d9250c2-8c9dff6e08c4171f4c46aef704c8d0a7-1783200562-1783092562')">
-        <div class="card-logo">
-            <img alt="قناة كوردماكس Kurdmax TV" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREo-1x3bbyq4xG19y3NT-WbFUWYlgO7ULlcCpb2Ti4ew&s=10" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">قناة كوردماكس Kurdmax TV</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی کوردماکس</div>
-        <div class="card-title text-both" style="display:none;">قناة كوردماكس Kurdmax TV<br><span style="color:#e50914; font-size:10px;">کەناڵی کوردماکس</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="قناة شمس Shams TV" data-ar="قناة شمس Shams TV" data-ku="کەناڵی شەمس" onclick="switchChannel('قناة شمس Shams TV | کەناڵی شەمس', 'https://stream.shams.tv/hls/0/stream.m3u8')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة شمس Shams TV | کەناڵی شەمس', 'https://stream.shams.tv/hls/0/stream.m3u8')">
-        <div class="card-logo">
-            <img alt="قناة شمس Shams TV" src="https://shams.tv/_next/static/media/logo.fa219549.svg" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">قناة شمس Shams TV</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی شەمس</div>
-        <div class="card-title text-both" style="display:none;">قناة شمس Shams TV<br><span style="color:#e50914; font-size:10px;">کەناڵی شەمس</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="كردستان ٢٤ Kurdistan 24" data-ar="كردستان ٢٤ Kurdistan 24" data-ku="کوردستان ٢٤" onclick="switchChannel('كردستان ٢٤ Kurdistan 24 | کوردستان ٢٤', 'https://hlspackager.akamaized.net/live/DB/K24/HLS/K24-avc1_2500000=10002,mp4a_128000=20000.m3u8')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('كردستان ٢٤ Kurdistan 24 | کوردستان ٢٤', 'https://hlspackager.akamaized.net/live/DB/K24/HLS/K24-avc1_2500000=10002,mp4a_128000=20000.m3u8')">
-        <div class="card-logo">
-            <img alt="كردستان ٢٤ Kurdistan 24" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkNVgcwtuwDmzqUKCqVtvabLWOvSSEed2JoXaoau1Vww&s=10" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">كردستان ٢٤ Kurdistan 24</div>
-        <div class="card-title text-ku" style="display:none;">کوردستان ٢٤</div>
-        <div class="card-title text-both" style="display:none;">كردستان ٢٤ Kurdistan 24<br><span style="color:#e50914; font-size:10px;">کوردستان ٢٤</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="قناة الشرق Asharq" data-ar="قناة الشرق Asharq" data-ku="کەناڵی شەرقییە" onclick="switchChannel('قناة الشرق Asharq | کەناڵی شەرقییە', 'https://svs.itworkscdn.net/bloomberarlive/bloomberg.smil/bloomberarpublish/bloomberg_source/chunks_dvr.m3u8')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة الشرق Asharq | کەناڵی شەرقییە', 'https://svs.itworkscdn.net/bloomberarlive/bloomberg.smil/bloomberarpublish/bloomberg_source/chunks_dvr.m3u8')">
-        <div class="card-logo">
-            <img alt="قناة الشرق Asharq" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCYqDIF2Terwm5y2f-euUS_zqQDPsxtYOKyH6hPn1FgA&s=10" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">قناة الشرق Asharq</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی شەرقییە</div>
-        <div class="card-title text-both" style="display:none;">قناة الشرق Asharq<br><span style="color:#e50914; font-size:10px;">کەناڵی شەرقییە</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="CNBC العربية CNBC Arabia" data-ar="CNBC العربية CNBC Arabia" data-ku="سی ان بی سی عەرەبی" onclick="switchChannel('CNBC العربية CNBC Arabia | سی ان بی سی عەرەبی', 'https://cnbc-live.akamaized.net/cnbc/cnbcSource/cnbc_480p/chunks.m3u8')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('CNBC العربية CNBC Arabia | سی ان بی سی عەرەبی', 'https://cnbc-live.akamaized.net/cnbc/cnbcSource/cnbc_480p/chunks.m3u8')">
-        <div class="card-logo">
-            <img alt="CNBC العربية CNBC Arabia" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSeGEx1FwAMn1QfjfQCs6OWRvK6rNamHqLuepYWuIERRQ&s=10" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">CNBC العربية CNBC Arabia</div>
-        <div class="card-title text-ku" style="display:none;">سی ان بی سی عەرەبی</div>
-        <div class="card-title text-both" style="display:none;">CNBC العربية CNBC Arabia<br><span style="color:#e50914; font-size:10px;">سی ان بی سی عەرەبی</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="قناة الميادين Al Mayadeen" data-ar="قناة الميادين Al Mayadeen" data-ku="کەناڵی مەیادین" onclick="switchChannel('قناة الميادين Al Mayadeen | کەناڵی مەیادین', 'https://mdnlv.cdn.octivid.com/almdn/smil:mpegts.stream.smil/chunklist_b400000.m3u8')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة الميادين Al Mayadeen | کەناڵی مەیادین', 'https://mdnlv.cdn.octivid.com/almdn/smil:mpegts.stream.smil/chunklist_b400000.m3u8')">
-        <div class="card-logo">
-            <img alt="قناة الميادين Al Mayadeen" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQR7jtU-2IH-s9HfKfTl7s5Td7fN-6QqNECFrW7-L8TZQ&s=10" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">قناة الميادين Al Mayadeen</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی مەیادین</div>
-        <div class="card-title text-both" style="display:none;">قناة الميادين Al Mayadeen<br><span style="color:#e50914; font-size:10px;">کەناڵی مەیادین</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="الشرقية نيوز Al Sharqiya" data-ar="الشرقية نيوز Al Sharqiya" data-ku="شەرقییە نیوز" onclick="switchChannel('الشرقية نيوز Al Sharqiya | شەرقییە نیوز', 'https://indexforce.com/tvhighres/mystream/chunklist_w1018574760.m3u8')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('الشرقية نيوز Al Sharqiya | شەرقییە نیوز', 'https://indexforce.com/tvhighres/mystream/chunklist_w1018574760.m3u8')">
-        <div class="card-logo">
-            <img alt="الشرقية نيوز Al Sharqiya" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrJOAzRtkhhYumqu4jisNncOAHlwTzn6z3YEfVzWdViQ&s=10" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">الشرقية نيوز Al Sharqiya</div>
-        <div class="card-title text-ku" style="display:none;">شەرقییە نیوز</div>
-        <div class="card-title text-both" style="display:none;">الشرقية نيوز Al Sharqiya<br><span style="color:#e50914; font-size:10px;">شەرقییە نیوز</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="العراقية الإخبارية Iraqia News" data-ar="العراقية الإخبارية Iraqia News" data-ku="عێراقییە نیوز" onclick="switchChannel('العراقية الإخبارية Iraqia News | عێراقییە نیوز', 'https://imn-live.esite-lab.com/hls/iraqia-news.m3u8')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('العراقية الإخبارية Iraqia News | عێراقییە نیوز', 'https://imn-live.esite-lab.com/hls/iraqia-news.m3u8')">
-        <div class="card-logo">
-            <img alt="العراقية الإخبارية Iraqia News" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRUInx3pYP1BSPdIZLMjHrnIJWy93pcQqe1iG3YfGpUw&s=10" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">العراقية الإخبارية Iraqia News</div>
-        <div class="card-title text-ku" style="display:none;">عێراقییە نیوز</div>
-        <div class="card-title text-both" style="display:none;">العراقية الإخبارية Iraqia News<br><span style="color:#e50914; font-size:10px;">عێراقییە نیوز</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="العراقية العامة Iraqia General" data-ar="العراقية العامة Iraqia General" data-ku="عێراقییە گشتی" onclick="switchChannel('العراقية العامة Iraqia General | عێراقییە گشتی', 'https://imn-live.esite-lab.com/hls/iraqia-1.m3u8')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('العراقية العامة Iraqia General | عێراقییە گشتی', 'https://imn-live.esite-lab.com/hls/iraqia-1.m3u8')">
-        <div class="card-logo">
-            <img alt="العراقية العامة Iraqia General" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUZoMmts_NE0EfexcwzSNI2YLDwhL6dzn1NswInSDCNw&s=10" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">العراقية العامة Iraqia General</div>
-        <div class="card-title text-ku" style="display:none;">عێراقییە گشتی</div>
-        <div class="card-title text-both" style="display:none;">العراقية العامة Iraqia General<br><span style="color:#e50914; font-size:10px;">عێراقییە گشتی</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="عراق ٢٤ Iraq 24" data-ar="عراق ٢٤ Iraq 24" data-ku="عێراق ٢٤" onclick="switchChannel('عراق ٢٤ Iraq 24 | عێراق ٢٤', 'https://ghaasiflu.online/Iraq24/tracks-v1a1/mono.m3u8')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('عراق ٢٤ Iraq 24 | عێراق ٢٤', 'https://ghaasiflu.online/Iraq24/tracks-v1a1/mono.m3u8')">
-        <div class="card-logo">
-            <img alt="عراق ٢٤ Iraq 24" src="https://iraq24hd.com/images/iraq24.png" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">عراق ٢٤ Iraq 24</div>
-        <div class="card-title text-ku" style="display:none;">عێراق ٢٤</div>
-        <div class="card-title text-both" style="display:none;">عراق ٢٤ Iraq 24<br><span style="color:#e50914; font-size:10px;">عێراق ٢٤</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="قناة مكة المكرمة Saudi Quran" data-ar="قناة مكة المكرمة Saudi Quran" data-ku="کەناڵی مەککە ڕاستەوخۆ" onclick="switchChannel('قناة مكة المكرمة Saudi Quran | کەناڵی مەککە ڕاستەوخۆ', 'https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/saudi_quran-avc1_600000=2-mp4a_145600_ara=3.m3u8')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة مكة المكرمة Saudi Quran | کەناڵی مەککە ڕاستەوخۆ', 'https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/saudi_quran-avc1_600000=2-mp4a_145600_ara=3.m3u8')">
-        <div class="card-logo">
-            <img alt="قناة مكة المكرمة Saudi Quran" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-OXqf1FdhdDsT9HW60jTEJLJInlPdUWyLrp-nfruUDQ&s=10" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">قناة مكة المكرمة Saudi Quran</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی مەککە ڕاستەوخۆ</div>
-        <div class="card-title text-both" style="display:none;">قناة مكة المكرمة Saudi Quran<br><span style="color:#e50914; font-size:10px;">کەناڵی مەککە ڕاستەوخۆ</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="قناة السنة النبوية Saudi Sunnah" data-ar="قناة السنة النبوية Saudi Sunnah" data-ku="کەناڵی سوننەی پێغەمبەر" onclick="switchChannel('قناة السنة النبوية Saudi Sunnah | کەناڵی سوننەی پێغەمبەر', 'https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/saudi_sunnah-avc1_600000=2-mp4a_145600_ara=3.m3u8')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة السنة النبوية Saudi Sunnah | کەناڵی سوننەی پێغەمبەر', 'https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/saudi_sunnah-avc1_600000=2-mp4a_145600_ara=3.m3u8')">
-        <div class="card-logo">
-            <img alt="قناة السنة النبوية Saudi Sunnah" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6J75HzpSRMz2cCApaigTilSJ0kVv-ZTjHU_uBLiZ6gg&s=10" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">قناة السنة النبوية Saudi Sunnah</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی سوننەی پێغەمبەر</div>
-        <div class="card-title text-both" style="display:none;">قناة السنة النبوية Saudi Sunnah<br><span style="color:#e50914; font-size:10px;">کەناڵی سوننەی پێغەمبەر</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="كەناڵی ئامۆژگاري Amozhgary TV" data-ar="كەناڵی ئامۆژگاري Amozhgary TV" data-ku="کەناڵی ئامۆژگاری" onclick="switchChannel('كەناڵی ئامۆژگاري Amozhgary TV | کەناڵی ئامۆژگاری', 'https://app-live.org/live/3268334b/index.m3u8')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('كەناڵی ئامۆژگاري Amozhgary TV | کەناڵی ئامۆژگاری', 'https://app-live.org/live/3268334b/index.m3u8')">
-        <div class="card-logo">
-            <img alt="كەناڵی ئامۆژگاري Amozhgary TV" src="https://i.postimg.cc/jR7GsS7B/Amozhgary-TV.png" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">كەناڵی ئامۆژگاري Amozhgary TV</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی ئامۆژگاری</div>
-        <div class="card-title text-both" style="display:none;">كەناڵی ئامۆژگاري Amozhgary TV<br><span style="color:#e50914; font-size:10px;">کەناڵی ئامۆژگاری</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="ئامۆژگاری ئەکادیمیای Amozhgary Academy" data-ar="ئامۆژگاری ئەکادیمیای Amozhgary Academy" data-ku="ئەکادیمیای ئامۆژگاری" onclick="switchChannel('ئامۆژگاری ئەکادیمیای Amozhgary Academy | ئەکادیمیای ئامۆژگاری', 'https://app-live.org/live/a267c1b3/index.m3u8')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('ئامۆژگاری ئەکادیمیای Amozhgary Academy | ئەکادیمیای ئامۆژگاری', 'https://app-live.org/live/a267c1b3/index.m3u8')">
-        <div class="card-logo">
-            <img alt="ئامۆژگاری ئەکادیمیای Amozhgary Academy" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNoyda9LS_kVcCy3ILm4dbIXjZWcmt4bPIERO5jMKtThE9huE37wXrxRVF&s=10" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">ئامۆژگاری ئەکادیمیای Amozhgary Academy</div>
-        <div class="card-title text-ku" style="display:none;">ئەکادیمیای ئامۆژگاری</div>
-        <div class="card-title text-both" style="display:none;">ئامۆژگاری ئەکادیمیای Amozhgary Academy<br><span style="color:#e50914; font-size:10px;">ئەکادیمیای ئامۆژگاری</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="العراقية الرياضية Iraqia Sports" data-ar="العراقية الرياضية Iraqia Sports" data-ku="عێراقییە وەرزشی" onclick="switchChannel('العراقية الرياضية Iraqia Sports | عێراقییە وەرزشی', 'https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8?sid=rdmcy5e6mok2j3ab')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('العراقية الرياضية Iraqia Sports | عێراقییە وەرزشی', 'https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8?sid=rdmcy5e6mok2j3ab')">
-        <div class="card-logo">
-            <img alt="العراقية الرياضية Iraqia Sports" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyCg7d24Q4ZFawISBBOnD_h87oivzmaJO-lkKEO5uyqQ&s=10" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">العراقية الرياضية Iraqia Sports</div>
-        <div class="card-title text-ku" style="display:none;">عێراقییە وەرزشی</div>
-        <div class="card-title text-both" style="display:none;">العراقية الرياضية Iraqia Sports<br><span style="color:#e50914; font-size:10px;">عێراقییە وەرزشی</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="beIN SPORTS" data-ar="beIN SPORTS" data-ku="بی ئین سپۆرت" onclick="switchChannel('beIN SPORTS | بی ئین سپۆرت', 'https://edge22.776740.ir.cdn.ir/hls2/bein1.m3u8')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('beIN SPORTS | بی ئین سپۆرت', 'https://edge22.776740.ir.cdn.ir/hls2/bein1.m3u8')">
-        <div class="card-logo">
-            <img alt="beIN SPORTS" src="https://www.beinsports.com/_next/static/media/bein_logo.af017869.webp?ver=03-06-2025?w=256&q=75" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">beIN SPORTS</div>
-        <div class="card-title text-ku" style="display:none;">بی ئین سپۆرت</div>
-        <div class="card-title text-both" style="display:none;">beIN SPORTS<br><span style="color:#e50914; font-size:10px;">بی ئین سپۆرت</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="Kora city" data-ar="Kora city" data-ku="کۆرا سیتی" onclick="switchChannel('Kora city | کۆرا سیتی', 'https://cb.deveab.online/nbvfoh2_720/index.m3u8')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('Kora city | کۆرا سیتی', 'https://cb.deveab.online/nbvfoh2_720/index.m3u8')">
-        <div class="card-logo">
-            <img alt="Kora city" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGKr067677egetPLShyznuOo5erHEVpdtgRvMSEUmFeA&s=10" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">Kora city</div>
-        <div class="card-title text-ku" style="display:none;">کۆرا سیتی</div>
-        <div class="card-title text-both" style="display:none;">Kora city<br><span style="color:#e50914; font-size:10px;">کۆرا سیتی</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="Korax90" data-ar="Korax90" data-ku="کۆرا ۹۰" onclick="switchChannel('Korax90 | کۆرا ۹۰', 'https://2.simoplay.com/my-hls/h9asfma10d5.m3u8')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('Korax90 | کۆرا ۹۰', 'https://2.simoplay.com/my-hls/h9asfma10d5.m3u8')">
-        <div class="card-logo">
-            <img alt="Korax90" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTC8whBO-jTzLpIRXpVaS8jBJWI-VWTZLpzZjQzMRkBJw&s=10" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">Korax90</div>
-        <div class="card-title text-ku" style="display:none;">کۆرا ۹۰</div>
-        <div class="card-title text-both" style="display:none;">Korax90<br><span style="color:#e50914; font-size:10px;">کۆرا ۹۰</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="Fussball TV" data-ar="Fussball TV" data-ku="فوتبۆڵ تیڤی" onclick="switchChannel('Fussball TV | فوتبۆڵ تیڤی', 'https://edge22.776740.ir.cdn.ir/hls2/rasf1.m3u8')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('Fussball TV | فوتبۆڵ تیڤی', 'https://edge22.776740.ir.cdn.ir/hls2/rasf1.m3u8')">
-        <div class="card-logo">
-            <img alt="Fussball TV" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-O_R-XpIUeJ5sVsBmnBsADwMSri0o5Q-d1sS53wnvHg&s=10" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">Fussball TV</div>
-        <div class="card-title text-ku" style="display:none;">فوتبۆڵ تیڤی</div>
-        <div class="card-title text-both" style="display:none;">Fussball TV<br><span style="color:#e50914; font-size:10px;">فوتبۆڵ تیڤی</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="كويت سبورت 1 KWT Sport 1" data-ar="كويت سبورت 1 KWT Sport 1" data-ku="کوەیت سپۆرت ١" onclick="switchChannel('كويت سبورت 1 KWT Sport 1 | کوەیت سپۆرت ١', 'https://kwtsplta.cdn.mangomolo.com/spl/smil:spl.stream.smil/chunklist_b900000_t64MzYwcA==.m3u8')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('كويت سبورت 1 KWT Sport 1 | کوەیت سپۆرت ١', 'https://kwtsplta.cdn.mangomolo.com/spl/smil:spl.stream.smil/chunklist_b900000_t64MzYwcA==.m3u8')">
-        <div class="card-logo">
-            <img alt="كويت سبورت 1 KWT Sport 1" src="https://admango.cdn.mangomolo.com/analytics/uploads/195/695a010b91.JPG" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">كويت سبورت 1 KWT Sport 1</div>
-        <div class="card-title text-ku" style="display:none;">کوەیت سپۆرت ١</div>
-        <div class="card-title text-both" style="display:none;">كويت سبورت 1 KWT Sport 1<br><span style="color:#e50914; font-size:10px;">کوەیت سپۆرت ١</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="كويت سبورت 2 KWT Sport 2" data-ar="كويت سبورت 2 KWT Sport 2" data-ku="کوەیت سپۆرت ٢" onclick="switchChannel('كويت سبورت 2 KWT Sport 2 | کوەیت سپۆرت ٢', 'https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist_b900000_t64MzYwcA==.m3u8')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('كويت سبورت 2 KWT Sport 2 | کوەیت سپۆرت ٢', 'https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist_b900000_t64MzYwcA==.m3u8')">
-        <div class="card-logo">
-            <img alt="كويت سبورت 2 KWT Sport 2" src="https://admango.cdn.mangomolo.com/analytics/uploads/195/695a011c11.JPG" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">كويت سبورت 2 KWT Sport 2</div>
-        <div class="card-title text-ku" style="display:none;">کوەیت سپۆرت ٢</div>
-        <div class="card-title text-both" style="display:none;">كويت سبورت 2 KWT Sport 2<br><span style="color:#e50914; font-size:10px;">کوەیت سپۆرت ٢</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="الأردن الرياضية Jordan Sport" data-ar="الأردن الرياضية Jordan Sport" data-ku="ئوردن وەرزشی" onclick="switchChannel('الأردن الرياضية Jordan Sport | ئوردن وەرزشی', 'https://jrtv-live.ercdn.net/jordansporthd/jordansporthd_480p.m3u8?rid=37acbd857c12cbcf6da608806266270d')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('الأردن الرياضية Jordan Sport | ئوردن وەرزشی', 'https://jrtv-live.ercdn.net/jordansporthd/jordansporthd_480p.m3u8?rid=37acbd857c12cbcf6da608806266270d')">
-        <div class="card-logo">
-            <img alt="الأردن الرياضية Jordan Sport" src="https://zdzdwenk54sh.merlincdn.net/content/j/-y/413703/logo_50.png?v=638912734410541266" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">الأردن الرياضية Jordan Sport</div>
-        <div class="card-title text-ku" style="display:none;">ئوردن وەرزشی</div>
-        <div class="card-title text-both" style="display:none;">الأردن الرياضية Jordan Sport<br><span style="color:#e50914; font-size:10px;">ئوردن وەرزشی</span></div>
-    </div>
-    <div class="channel-card" tabindex="0" role="button" aria-label="قناة إن آر تي الرياضية NRT Sport" data-ar="قناة إن آر تي الرياضية NRT Sport" data-ku="ئێن ئاڕ تی وەرزشی" onclick="switchChannel('قناة إن آر تي الرياضية NRT Sport | ئێن ئاڕ تی وەرزشی', 'https://183.bozztv.com/giatv/giatv-NRT-SPORT/NRT-SPORT/playlist.m3u8')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة إن آر تي الرياضية NRT Sport | ئێن ئاڕ تی وەرزشی', 'https://183.bozztv.com/giatv/giatv-NRT-SPORT/NRT-SPORT/playlist.m3u8')">
-        <div class="card-logo">
-            <img alt="قناة إن آر تي الرياضية NRT Sport" src="https://rashaba.com/assets/images/ch_logo/nrt_sport_v1.webp" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">قناة إن آر تي الرياضية NRT Sport</div>
-        <div class="card-title text-ku" style="display:none;">ئێن ئاڕ تی وەرزشی</div>
-        <div class="card-title text-both" style="display:none;">قناة إن آر تي الرياضية NRT Sport<br><span style="color:#e50914; font-size:10px;">قناة إن آر تي الرياضية NRT Sport</span></div>
-    </div>
-
-<!--     <div class="channel-card" tabindex="0" role="button" aria-label="قناة إم بي سي ماكس MBC Max" data-ar="قناة إم بي سي ماكس MBC Max" data-ku="کەناڵی ئێم بی سي ماکس" onclick="switchChannel('قناة إم بي سي ماكس MBC Max | کەناڵی ئێم بی سي ماکس', 'https://www.qanwatlive.com/2024/12/MBC-Max-Live.html')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة إم بي سي ماكس MBC Max | کەناڵی ئێم بی سي ماکس', 'https://www.qanwatlive.com/2024/12/MBC-Max-Live.html')">
-        <div class="card-logo">
-            <img alt="قناة إم بي سي ماكس MBC Max" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEibYka6X_mz8X8l6cGlfM6RXGDnig6WJww0_rgttisbiWPfL6H3QZ2Mn84DsAwL3OSvSfrWEc5F6C7s_6Vf5kdeG97mmQwlPEdgOxKZETDvOves7cdONmhBkXXNfnJpUAk9DHCKz8ZbCIFsdAhqnU2WVnJM62jvQhIASx9_c_OwgUR7wrezWUjiFLyO1C54/s320-rw/mbcmax.jpg" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">قناة إم بي سي ماكس MBC Max</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی ئێم بی سي ماکس</div>
-        <div class="card-title text-both" style="display:none;">قناة إم بي سي ماكس MBC Max<br><span style="color:#e50914; font-size:10px;">کەناڵی ئێم بی سي ماکس</span></div>
-    </div> -->
-<!--     <div class="channel-card" tabindex="0" role="button" aria-label="قناة إم بي سي تو MBC 2" data-ar="قناة إم بي سي تو MBC 2" data-ku="کەناڵی ئێم بی سي دوو" onclick="switchChannel('قناة إم بي سي تو MBC 2 | کەناڵی ئێم بی سي دوو', 'https://www.qanwatlive.com/2024/12/MBC-2-Two-Live.html')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة إم بي سي تو MBC 2 | کەناڵی ئێم بی سي دوو', 'https://www.qanwatlive.com/2024/12/MBC-2-Two-Live.html')">
-        <div class="card-logo">
-            <img alt="قناة إم بي سي تو MBC 2" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhBJVX6ZhdYqL-srJHw6aIUzTd4G3b5Bah1QPbRmB3gLgbJoxFVnWH_NkMRnvl0ykmAODTC8v7pv5YCox6TAOMUEBzWF4ZOxQOd3nYg_2UDnjLwcTHdSfWY52ejR7WKAATkL1NT3Zss9_3a6XxmUaPzLksA50r3zIaADLo7S1ptiyTMff8hoYGRkZn_4wBW/s320-rw/mbc-2.jpg" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">قناة إم بي سي تو MBC 2</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی ئێم بی سي دوو</div>
-        <div class="card-title text-both" style="display:none;">قناة إم بي سي تو MBC 2<br><span style="color:#e50914; font-size:10px;">کەناڵی ئێم بی سي دوو</span></div>
-    </div> -->
-<!--     <div class="channel-card" tabindex="0" role="button" aria-label="قناة ميكس هوليوود MIX Hollywood" data-ar="قناة ميكس هوليوود MIX Hollywood" data-ku="کەناڵی میکسی هۆڵیوود" onclick="switchChannel('قناة ميكس هوليوود MIX Hollywood | کەناڵی میکسی هۆڵیوود', 'https://www.qanwatlive.com/2024/12/MIX-Hollywood-Live.html')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة ميكس هوليوود MIX Hollywood | کەناڵی میکسی هۆڵیوود', 'https://www.qanwatlive.com/2024/12/MIX-Hollywood-Live.html')">
-        <div class="card-logo">
-            <img alt="قناة ميكس هوليوود MIX Hollywood" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEin8jy6LoPg_O-wadcObOrSVZDQc152lCjeOR0D4p3t-hbPNO7qBJFFm1ZISHOydOyQDRZwoqllug-7T-Q0TIyXRPKxcBSb57DIOdfW71Rd_6JtwLzdgJLRNL2z1D2yuAaPosgTxuPRoRzzuEnwzaDHcrZ01wWFoXmhXk0Xbtrd5RwCFpfO30mrEFM9xGYr/s320-rw/mixhollywood.jpg" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">قناة ميكس هوليوود MIX Hollywood</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی میکسی هۆڵیوود</div>
-        <div class="card-title text-both" style="display:none;">قناة ميكس هوليوود MIX Hollywood<br><span style="color:#e50914; font-size:10px;">کەناڵی میکسی هۆڵیوود</span></div>
-    </div> -->
-<!--     <div class="channel-card" tabindex="0" role="button" aria-label="قناة سوريا الثانية Syria 2" data-ar="قناة سوريا الثانية Syria 2" data-ku="کەناڵی سوریا دووەم" onclick="switchChannel('قناة سوريا الثانية Syria 2 | کەناڵی سوریا دووەم', 'https://www.qanwatlive.com/2025/06/Syria-Two-Live.html')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة سوريا الثانية Syria 2 | کەناڵی سوریا دووەم', 'https://www.qanwatlive.com/2025/06/Syria-Two-Live.html')">
-        <div class="card-logo">
-            <img alt="قناة سوريا الثانية Syria 2" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEisERfG9I6dXvpFpRv5oVUivrS6oM_Kl3uSD_kknl9XWsMnCJ6rW00UzvGXP8fCGU91NW3M_wB5OQCuziADTL4B691IVmPjYyKn-pyBdmlF4-p-BHXptAUUaA406x9VQ-1r-WmFwfcvM2u-TgTfBbD4o_1jkshJGjlZdvS7y8fzsmpOT81hN5Kg0Ku74T9h/s320-rw/Syria2.jpg" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">قناة سوريا الثانية Syria 2</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی سوریا دووەم</div>
-        <div class="card-title text-both" style="display:none;">قناة سوريا الثانية Syria 2<br><span style="color:#e50914; font-size:10px;">کەناڵی سوریا دووەم</span></div>
-    </div> -->
-<!--     <div class="channel-card" tabindex="0" role="button" aria-label="قناة سوريا الأولى Syria 1" data-ar="قناة سوريا الأولى Syria 1" data-ku="کەناڵی سوریا یەکەم" onclick="switchChannel('قناة سوريا الأولى Syria 1 | کەناڵی سوریا یەکەم', 'https://www.qanwatlive.com/2025/06/Syria-One-TV-Live.html')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة سوريا الأولى Syria 1 | کەناڵی سوریا یەکەم', 'https://www.qanwatlive.com/2025/06/Syria-One-TV-Live.html')">
-        <div class="card-logo">
-            <img alt="قناة سوريا الأولى Syria 1" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgdQKnI_n8EQs4JxsyjTYqHrJkvVx462YeQVMfi9tHYUcikjuSuaJLy8WLNiNao2H6h5VOGQfcGB39-iEPOgS-J5FoMqKU3U3TRH534-xUMASdsL4Q8bm3SeQaMIl0aG9GfILjuE-WNlpUssfb_m1wXNT0rJLN5Km1_j-7SqdpRcozdgGYbtgp4dbAwAjrV/s320-rw/Syria1.jpg" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">قناة سوريا الأولى Syria 1</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی سوریا یەکەم</div>
-        <div class="card-title text-both" style="display:none;">قناة سوريا الأولى Syria 1<br><span style="color:#e50914; font-size:10px;">کەناڵی سوریا یەکەم</span></div>
-    </div> -->
-<!--     <div class="channel-card" tabindex="0" role="button" aria-label="قناة إم بي سی الأولى MBC 1" data-ar="قناة إم بي سی الأولى MBC 1" data-ku="کەناڵی ئێم بی سي یەک" onclick="switchChannel('قناة إم بي سی الأولى MBC 1 | کەناڵی ئێم بی سي یەک', 'https://www.qanwatlive.com/2024/12/MBC-1-Live.html')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة إم بي سی الأولى MBC 1 | کەناڵی ئێم بی سي یەک', 'https://www.qanwatlive.com/2024/12/MBC-1-Live.html')">
-        <div class="card-logo">
-            <img alt="قناة إم بي سی الأولى MBC 1" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgXqXbGozEXxNDlelzjuSkDdFC4o1-6Ooq10kZQRoOj2-h_IhdZ5wYDRCIZ0sPKZs242uVDH-JrcPRi519vnFKRB27OelCr72epTT6dN9_Ef5uSq2wOO604KdKXKNeYZcHniyLWQdXo1_VoWDUmFqq9ThOpwHAQkEiQacn7RMW8j6GTgNyntMxXTZMj8kF2/s320-rw/mbc-1.jpg" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">قناة إم بي سی الأولى MBC 1</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی ئێم بی سي یەک</div>
-        <div class="card-title text-both" style="display:none;">قناة إم بي سی الأولى MBC 1<br><span style="color:#e50914; font-size:10px;">کەناڵی ئێم بی سي یەک</span></div>
-    </div> -->
-<!--     <div class="channel-card" tabindex="0" role="button" aria-label="قناة ام بي سي بوليوود MBC Bollywood" data-ar="قناة ام بي سي بوليوود MBC Bollywood" data-ku="کەناڵی ئێم بی سي بڵیوود" onclick="switchChannel('قناة ام بي سي بوليوود MBC Bollywood | کەناڵی ئێم بی سي بڵیوود', 'https://www.qanwatlive.com/2024/12/MBC-Bollywood-Live.html')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة ام بي سي بوليوود MBC Bollywood | کەناڵی ئێم بی سي بڵیوود', 'https://www.qanwatlive.com/2024/12/MBC-Bollywood-Live.html')">
-        <div class="card-logo">
-            <img alt="قناة ام بي سي بوليوود MBC Bollywood" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiCxlILC9xfS044eqlXFYlFMljkn0w6a8hRqDtcSXe_j5hhc1IgMBGZwTmW0v6tlAIP7_Y2iv6f7bRn6RXIG50VXsNUaqI87X0zXkxQ-nbO4AuQdlesXcxMgbPIXdMURePicpFRGrtQhEwsF4dI2nbcFd9ArS-KYlJHG2IBPcGkXblVu94fSUzxnsVNqWGX/s320/mbcbollywood.jpg" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">قناة ام بي سي بوليوود MBC Bollywood</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی ئێم بی سي بڵیوود</div>
-        <div class="card-title text-both" style="display:none;">قناة ام بي سي بوليوود MBC Bollywood<br><span style="color:#e50914; font-size:10px;">کەناڵی ئێم بی سي بڵیوود</span></div>
-    </div> -->
-<!--     <div class="channel-card" tabindex="0" role="button" aria-label="قناة روتانا كلاسيك Rotana Classic" data-ar="قناة روتانا كلاسيك Rotana Classic" data-ku="کەناڵی ڕوتانا کلاسیك" onclick="switchChannel('قناة روتانا كلاسيك Rotana Classic | کەناڵی ڕوتانا کلاسیك', 'https://www.qanwatlive.com/2024/12/Rotana-Classic-Live.html')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة روتانا كلاسيك Rotana Classic | کەناڵی ڕوتانا کلاسیك', 'https://www.qanwatlive.com/2024/12/Rotana-Classic-Live.html')">
-        <div class="card-logo">
-            <img alt="قناة روتانا كلاسيك Rotana Classic" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgDUV_d4oDKPde7qqyb9PqeO2_sfoyQrRCbgRqpUjjeytzxq5L33fOOMkHxOjk9fcCnDqRnSZqAyfF_ZA7vKMJjTXcJQjJxb-l5m33D8WMW2OynPaec1TtfwuZmjKyUAk4Xbl4rqMf76Z970UMVMapTMFAv15triA_HkwrLhjzBUZVE5QfETHZcOvEuI5V3/s320-rw/rotanaclassic.jpg" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">قناة روتانا كلاسيك Rotana Classic</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی ڕوتانا کلاسیك</div>
-        <div class="card-title text-both" style="display:none;">قناة روتانا كلاسيك Rotana Classic<br><span style="color:#e50914; font-size:10px;">کەناڵی ڕوتانا کلاسیك</span></div>
-    </div> -->
-<!--     <div class="channel-card" tabindex="0" role="button" aria-label="قناة ام بي سي فور MBC 4" data-ar="قناة ام بي سي فور MBC 4" data-ku="کەناڵی ئێم بی سي چوار" onclick="switchChannel('قناة ام بي سي فور MBC 4 | کەناڵی ئێم بی سي چوار', 'https://www.qanwatlive.com/2024/12/MBC-4-Live.html')" onkeydown="if(event.keyCode===13||event.key==='Enter') switchChannel('قناة ام بي سي فور MBC 4 | کەناڵی ئێم بی سي چوار', 'https://www.qanwatlive.com/2024/12/MBC-4-Live.html')">
-        <div class="card-logo">
-            <img alt="قناة ام بي سي فور MBC 4" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEig5in9dw2u28W8lTQlkBqR-ZL4Nn9ThR7MCrQxo2RKHDJRl5bdAAd3jViK0oGg4vDeHOT7TrMOZ28_7yYBBzmqzlfsQ0zRX8OWVKeEILAFc_EiHisDAEpOSMmnhvWgCxg5wCmg_75x6WM8zP-3_gfXKDS337C2VUBBhnWJUOIv6eAFVhFsuzqRl0l4kT95/s320-rw/mbc4.jpg" loading="lazy" onerror="this.src='https://via.placeholder.com/150/d02d2e/ffffff?text=TV'"/>
-        </div>
-        <div class="card-title text-ar">قناة ام بي سي فور MBC 4</div>
-        <div class="card-title text-ku" style="display:none;">کەناڵی ئێم بی سي چوار</div>
-        <div class="card-title text-both" style="display:none;">قناة ام بي سي فور MBC 4<br><span style="color:#e50914; font-size:10px;">کەناڵی ئێم بی سي چوار</span></div>
-    </div> -->
-                                            </div>
-                                        </div>
-
-                                    </article>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="clear"></div>
-        </div>
-
-        <footer>
-            <div class='container'>
-                <span>جميع الحقوق محفوظة © <a href='#'><b>AYR TV</b> - قنوات عربية بث مباشر | پەخشی ڕاستەوخۆ</a></span>
-            </div>
-        </footer>
-
-        <!-- Player Engine & Remote Control Script for Smart TV -->
-        <script>
-            window.open = function() { return null; };
-
-            var hlsInstance = null;
-
-            function switchChannel(name, url) {
-                document.getElementById('channelTitleHeading').innerText = name;
-                var container = document.getElementById('playerContainer');
-
-                if (hlsInstance) {
-                    hlsInstance.destroy();
-                    hlsInstance = null;
-                }
-
-                if (url.indexOf('.m3u8') !== -1) {
-                    container.innerHTML = '<video id="liveVideo" controls autoplay playsinline webkit-playsinline style="width:100%; height:100%; border-radius:12px; background:#000; object-fit:contain;"></video>';
-                    var video = document.getElementById('liveVideo');
-
-                    if (Hls.isSupported()) {
-                        hlsInstance = new Hls({
-                            enableWorker: true,
-                            lowLatencyMode: true,
-                            backBufferLength: 30,
-                            maxBufferLength: 30,
-                            maxMaxBufferLength: 60,
-                            maxBufferHole: 0.5,
-                            highBufferWatchdogPeriod: 2,
-                            nudgeOffset: 0.1,
-                            nudgeMaxRetry: 3,
-                            liveSyncDurationCount: 3,
-                            liveMaxLatencyDurationCount: 10
-                        });
-
-                        hlsInstance.loadSource(url);
-                        hlsInstance.attachMedia(video);
-
-                        hlsInstance.on(Hls.Events.MANIFEST_PARSED, function() {
-                            video.play().catch(function(e) {
-                                console.log('Autoplay muted attempt:', e);
-                                video.muted = true;
-                                video.play().catch(function(err) { console.log('Autoplay error:', err); });
-                            });
-                        });
-
-                        hlsInstance.on(Hls.Events.ERROR, function(event, data) {
-                            if (data.fatal) {
-                                switch (data.type) {
-                                    case Hls.ErrorTypes.NETWORK_ERROR:
-                                        hlsInstance.startLoad();
-                                        break;
-                                    case Hls.ErrorTypes.MEDIA_ERROR:
-                                        hlsInstance.recoverMediaError();
-                                        break;
-                                    default:
-                                        hlsInstance.destroy();
-                                        break;
-                                }
-                            }
-                        });
-                    } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-                        video.src = url;
-                        video.addEventListener('loadedmetadata', function() {
-                            video.play().catch(function(e) {
-                                video.muted = true;
-                                video.play();
-                            });
-                        });
-                    }
-                } else {
-                    container.innerHTML = '<iframe id="iframe" src="' + url + '" allowfullscreen="true" allow="encrypted-media" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation" frameborder="0" scrolling="no" style="width:100%; height:100%; border-radius:12px;"></iframe>';
-                }
-
-                var playerArea = document.getElementById('playerarea');
-                if (playerArea) {
-                    playerArea.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }
-            }
-
-            function setLanguage(lang) {
-                var buttons = document.querySelectorAll('.lang-btn');
-                buttons.forEach(function(btn) { btn.classList.remove('active'); });
-
-                var arTitles = document.querySelectorAll('.card-title.text-ar');
-                var kuTitles = document.querySelectorAll('.card-title.text-ku');
-                var bothTitles = document.querySelectorAll('.card-title.text-both');
-
-                if (lang === 'ar') {
-                    buttons[1].classList.add('active');
-                    arTitles.forEach(function(el) { el.style.display = 'block'; });
-                    kuTitles.forEach(function(el) { el.style.display = 'none'; });
-                    bothTitles.forEach(function(el) { el.style.display = 'none'; });
-                    document.getElementById('gridTitleText').innerText = 'جميع القنوات (39 قناة)';
-                    document.getElementById('aboutTitleText').innerText = 'نبذة عن القناة';
-                } else if (lang === 'ku') {
-                    buttons[2].classList.add('active');
-                    arTitles.forEach(function(el) { el.style.display = 'none'; });
-                    kuTitles.forEach(function(el) { el.style.display = 'block'; });
-                    bothTitles.forEach(function(el) { el.style.display = 'none'; });
-                    document.getElementById('gridTitleText').innerText = 'هەموو کەناڵەکان (39 کەناڵ)';
-                    document.getElementById('aboutTitleText').innerText = 'دەربارەی کەناڵەکە';
-                } else {
-                    buttons[0].classList.add('active');
-                    arTitles.forEach(function(el) { el.style.display = 'none'; });
-                    kuTitles.forEach(function(el) { el.style.display = 'none'; });
-                    bothTitles.forEach(function(el) { el.style.display = 'block'; });
-                    document.getElementById('gridTitleText').innerText = 'جميع القنوات (39 قناة) / هەموو کەناڵەکان (39 کەناڵ)';
-                    document.getElementById('aboutTitleText').innerText = 'نبذة عن القناة / دەربارەی کەناڵەکە';
-                }
-            }
-
-            window.addEventListener('DOMContentLoaded', function() {
-                setLanguage('both');
-            });
-        </script>
-    </body>
+      ensureBackGuard();
+      setupTheme();
+      renderFilters();
+      updateFavoriteShortcut();
+      updateCurrentUI();
+      renderChannels();
+      if (isSmartTv) window.setTimeout(() => focusChannelCard(), 0);
+      if (saved.lastChannel && channelById(saved.lastChannel)) {
+        currentChannel = channelById(saved.lastChannel);
+        updateCurrentUI();
+        renderChannels();
+        setStatus('تم حفظ آخر قناة — اضغط إعادة البث للمشاهدة', 'ready');
+      }
+    })();
+  </script>
+</body>
 </html>
